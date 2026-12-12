@@ -19,6 +19,8 @@
         .btn-open-sem:disabled, .btn-close-sem:disabled { opacity: 0.45; cursor: not-allowed; }
         .btn-edit { background: #2563eb; color: #fff; border: none; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 12.5px; margin-right: 6px; }
         .btn-edit:hover { background: #1d4ed8; }
+        .publish-box { background: #ffffff; border: 2px dashed #16a34a; border-radius: 12px; padding: 16px; margin-top: 18px; }
+        .day-pill { display: inline-block; background: #1e3a8a; color: #fff; padding: 3px 9px; border-radius: 6px; font-size: 12.5px; font-weight: 700; }
         .modal-bg { display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.6); backdrop-filter: blur(3px); z-index: 999; align-items: center; justify-content: center; padding: 14px; }
         .modal-box { background: #fff; width: 100%; max-width: 520px; max-height: 90vh; overflow-y: auto; border-radius: 16px; padding: 22px; box-shadow: 0 25px 50px rgba(0,0,0,0.3); border-top: 5px solid #2563eb; }
         .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; border-bottom: 1px solid #e2e8f0; padding-bottom: 10px; }
@@ -60,7 +62,7 @@
     <div class="card" style="background:linear-gradient(135deg,#eff6ff,#dbeafe);border-color:#93c5fd;">
         <h3>1. Դպրոցի Դասարաններ և Առարկաներ</h3>
         <div class="grid-2">
-            <form class="inline-form" onsubmit="addMeta(event,'addClass','newClass')"><input id="newClass" required placeholder="Նոր դասարան (օր.՝ 10ա)"><button class="btn-primary" style="width:auto;margin:0;white-space:nowrap;">+ Ավելացնել</button></form>
+            <form class="inline-form" onsubmit="addMeta(event,'addClass','newClass')"><input id="newClass" required placeholder="Նոր դասարան (օր.՝ 12բ)"><button class="btn-primary" style="width:auto;margin:0;white-space:nowrap;">+ Ավելացնել</button></form>
             <form class="inline-form" onsubmit="addMeta(event,'addSubject','newSub')"><input id="newSub" required placeholder="Նոր առարկա (օր.՝ Մաթեմատիկա)"><button class="btn-primary" style="width:auto;margin:0;white-space:nowrap;">+ Ավելացնել</button></form>
         </div>
     </div>
@@ -90,20 +92,65 @@
     </div>
 
     <div class="card" style="background:linear-gradient(135deg,#f0fdf4,#dcfce7);border-color:#86efac;">
-        <h3>4. Ստեղծել Դասացուցակ (Կալենդարով)</h3>
-        <form onsubmit="addSchedule(event)" class="grid-3">
-            <div class="form-group"><label>Ուսուցիչ</label><select id="schTeacher" required></select></div>
-            <div class="form-group"><label>Դասարան</label><select id="schClass" required></select></div>
-            <div class="form-group"><label>Առարկա</label><select id="schSub" required></select></div>
-            <div class="form-group"><label>Օր (Կալենդար)</label><input type="date" id="schDate" required></div>
-            <div class="form-group"><label>Դասաժամ</label><select id="schLesson"><option value="1-ին ժամ (09:00)">1-ին ժամ (09:00)</option><option value="2-րդ ժամ (09:55)">2-րդ ժամ (09:55)</option><option value="3-րդ ժամ (10:55)">3-րդ ժամ (10:55)</option><option value="4-րդ ժամ (11:50)">4-րդ ժամ (11:50)</option><option value="5-րդ ժամ (12:45)">5-րդ ժամ (12:45)</option><option value="6-րդ ժամ (13:40)">6-րդ ժամ (13:40)</option></select></div>
-            <div class="form-group" style="display:flex;align-items:flex-end;"><button class="btn-primary" style="margin:0;background:linear-gradient(135deg,#15803d,#22c55e);">Ավելացնել Դասացուցակ</button></div>
+        <h3>4. Շաբաթվա Դասացուցակի Կազմում և Հայտարարում</h3>
+        <p style="font-size:13.5px;color:#166534;margin-bottom:14px;font-weight:600;">
+            Քայլ Ա՝ կազմեք շաբաթվա հիմնական դասացուցակը (Երկուշաբթի – Շաբաթ), ապա Քայլ Բ-ով հայտարարեք այն ցանկացած շաբաթների համար։
+        </p>
+
+        <form onsubmit="addWeeklyTemplate(event)" class="grid-3">
+            <div class="form-group">
+                <label>Շաբաթվա Օր</label>
+                <select id="wtDay" required>
+                    <option value="1">Երկուշաբթի</option>
+                    <option value="2">Երեքշաբթի</option>
+                    <option value="3">Չորեքշաբթի</option>
+                    <option value="4">Հինգշաբթի</option>
+                    <option value="5">Ուրբաթ</option>
+                    <option value="6">Շաբաթ</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Դասաժամ</label>
+                <select id="wtLesson">
+                    <option value="1-ին ժամ (09:00)">1-ին ժամ (09:00)</option>
+                    <option value="2-րդ ժամ (09:55)">2-րդ ժամ (09:55)</option>
+                    <option value="3-րդ ժամ (10:55)">3-րդ ժամ (10:55)</option>
+                    <option value="4-րդ ժամ (11:50)">4-րդ ժամ (11:50)</option>
+                    <option value="5-րդ ժամ (12:45)">5-րդ ժամ (12:45)</option>
+                    <option value="6-րդ ժամ (13:40)">6-րդ ժամ (13:40)</option>
+                </select>
+            </div>
+            <div class="form-group"><label>Ուսուցիչ</label><select id="wtTeacher" required></select></div>
+            <div class="form-group"><label>Դասարան</label><select id="wtClass" required></select></div>
+            <div class="form-group"><label>Առարկա</label><select id="wtSub" required></select></div>
+            <div class="form-group" style="display:flex;align-items:flex-end;">
+                <button class="btn-primary" style="margin:0;background:linear-gradient(135deg,#1e3a8a,#2563eb);">+ Ավելացնել շաբաթվա ցանկում</button>
+            </div>
         </form>
+
+        <div class="publish-box">
+            <h4 style="color:#15803d;margin-bottom:10px;font-size:15.5px;">📢 Հայտարարել շաբաթվա դասացուցակը ընտրված ժամանակահատվածի համար</h4>
+            <form onsubmit="publishSchedule(event)" class="grid-3">
+                <div class="form-group" style="margin:0;"><label>Սկզբի ամսաթիվ (Երկուշաբթի)</label><input type="date" id="pubStart" required></div>
+                <div class="form-group" style="margin:0;"><label>Ավարտի ամսաթիվ (Շաբաթ կամ կիսամյակի վերջ)</label><input type="date" id="pubEnd" required></div>
+                <div class="form-group" style="margin:0;display:flex;align-items:flex-end;gap:8px;">
+                    <button type="submit" id="btnPublish" class="btn-primary" style="margin:0;background:linear-gradient(135deg,#15803d,#22c55e);">Հայտարարել դասացուցակը</button>
+                </div>
+            </form>
+        </div>
     </div>
 
     <div style="display:flex;justify-content:space-between;align-items:center;margin-top:25px;flex-wrap:wrap;gap:10px;">
-        <h3 style="margin:0;">Հաստատված Դասացուցակ</h3>
+        <h3 style="margin:0;">Շաբաթվա Հիմնական Դասացուցակ (Կաղապար)</h3>
         <button onclick="init()" style="background:#1e3a8a;color:#fff;border:none;padding:9px 16px;border-radius:8px;cursor:pointer;font-weight:600;">Թարմացնել տվյալները</button>
+    </div>
+    <div class="table-wrap">
+        <table><thead><tr><th>Շաբաթվա օր</th><th>Դասաժամ</th><th>Դասարան</th><th>Առարկա</th><th>Ուսուցիչ</th><th>Ջնջել</th></tr></thead><tbody id="wtTable"></tbody></table>
+    </div>
+
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:32px;flex-wrap:wrap;gap:10px;">
+        <h3 style="margin:0;">Հայտարարված Դասացուցակ (Օրացույցով)</h3>
+        <button onclick="clearRangePrompt()" style="background:#fee2e2;color:#b91c1c;border:1px solid #fca5a5;padding:8px 14px;border-radius:8px;cursor:pointer;font-weight:700;font-size:13px;">Մաքրել ընտրված շաբաթը</button>
     </div>
     <div class="table-wrap">
         <table><thead><tr><th>Ամսաթիվ</th><th>Դասաժամ</th><th>Ուսուցիչ</th><th>Դասարան</th><th>Առարկա</th><th>Ջնջել</th></tr></thead><tbody id="schTable"></tbody></table>
@@ -147,13 +194,14 @@
 </div>
 
 <script>
-const URL = "https://script.google.com/macros/s/AKfycbzmJIwVmqGqx7Hc8O5UDU99lTCeyIfx9YqUnBLx4LDXzydZ90FucE-lATmIZsctbjoI/exec";
+const URL = "https://script.google.com/macros/s/AKfycbxM84PoYyxoIzWcEixwranMG4omytdYJYNrQISohwdazXs6XQUr71dcv7EZ-j8I7nsy/exec";
 const me = JSON.parse(localStorage.getItem('current_user'));
 if (!me || me.role !== 'admin') window.location.href = 'index.html';
 function logout() { localStorage.removeItem('current_user'); window.location.href = 'index.html'; }
 const post = (data) => fetch(URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) });
 
-let allData = { users: [], classes: [], subjects: [], schedules: [], semesterOpen: false };
+const DAY_MAP = { "1": "Երկուշաբթի", "2": "Երեքշաբթի", "3": "Չորեքշաբթի", "4": "Հինգշաբթի", "5": "Ուրբաթ", "6": "Շաբաթ" };
+let allData = { users: [], classes: [], subjects: [], weeklyTemplates: [], schedules: [], semesterOpen: false };
 
 function updateSemUI(isOpen) {
     document.getElementById('semStatusText').innerHTML = isOpen
@@ -171,10 +219,10 @@ async function init() {
     const clsOpts = '<option value="">-- Ընտրեք --</option>' + allData.classes.map(c => `<option value="${c}">${c}</option>`).join('');
     const teachers = allData.users.filter(u => u.role === 'teacher');
 
-    document.getElementById('schSub').innerHTML = subOpts;
+    document.getElementById('wtSub').innerHTML = subOpts;
     document.getElementById('sClass').innerHTML = clsOpts;
-    document.getElementById('schClass').innerHTML = clsOpts;
-    document.getElementById('schTeacher').innerHTML = '<option value="">-- Ընտրեք --</option>' + teachers.map(t => `<option value="${t.name}">${t.name}</option>`).join('');
+    document.getElementById('wtClass').innerHTML = clsOpts;
+    document.getElementById('wtTeacher').innerHTML = '<option value="">-- Ընտրեք --</option>' + teachers.map(t => `<option value="${t.name}">${t.name}</option>`).join('');
 
     document.getElementById('tSubs').innerHTML = allData.subjects.length
         ? allData.subjects.map(s => `<label class="cb-item sub-item"><input type="checkbox" name="ts" value="${s}">${s}</label>`).join('')
@@ -183,13 +231,65 @@ async function init() {
         ? allData.classes.map(c => `<label class="cb-item"><input type="checkbox" name="tc" value="${c}">${c}</label>`).join('')
         : 'Նախ ավելացրեք դասարան';
 
-    document.getElementById('schTable').innerHTML = allData.schedules.map(s => `<tr><td style="white-space:nowrap;"><strong>${s.date}</strong></td><td style="white-space:nowrap;">${s.lesson}</td><td>${s.teacher}</td><td>${s.className}</td><td>${s.subject}</td><td><button onclick="delItem('deleteSchedule','${s.id}')" style="background:#ef4444;color:#fff;border:none;padding:6px 11px;border-radius:6px;cursor:pointer;font-weight:bold;">X</button></td></tr>`).join('');
+    const sortedWt = [...(allData.weeklyTemplates || [])].sort((a, b) => Number(a.dayNum) - Number(b.dayNum) || a.className.localeCompare(b.className) || a.lesson.localeCompare(b.lesson));
+    document.getElementById('wtTable').innerHTML = sortedWt.length
+        ? sortedWt.map(w => `<tr><td><span class="day-pill">${w.dayName}</span></td><td style="white-space:nowrap;">${w.lesson}</td><td><strong>${w.className}</strong></td><td>${w.subject}</td><td>${w.teacher}</td><td><button onclick="delItem('deleteWeeklyTemplate','${w.id}')" style="background:#ef4444;color:#fff;border:none;padding:6px 11px;border-radius:6px;cursor:pointer;font-weight:bold;">X</button></td></tr>`).join('')
+        : `<tr><td colspan="6" style="text-align:center;color:#64748b;padding:16px;">Շաբաթվա հիմնական դասացուցակը դեռ դատարկ է։</td></tr>`;
+
+    const sortedSch = [...(allData.schedules || [])].sort((a, b) => a.date.localeCompare(b.date) || a.lesson.localeCompare(b.lesson));
+    document.getElementById('schTable').innerHTML = sortedSch.map(s => `<tr><td style="white-space:nowrap;"><strong>${s.date}</strong></td><td style="white-space:nowrap;">${s.lesson}</td><td>${s.teacher}</td><td>${s.className}</td><td>${s.subject}</td><td><button onclick="delItem('deleteSchedule','${s.id}')" style="background:#ef4444;color:#fff;border:none;padding:6px 11px;border-radius:6px;cursor:pointer;font-weight:bold;">X</button></td></tr>`).join('');
+
     document.getElementById('uTable').innerHTML = allData.users.map(u => {
         const actions = u.role === 'admin'
             ? '-'
             : `<div style="white-space:nowrap;"><button class="btn-edit" onclick="openEditUser('${u.id}')">Փոփոխել</button><button onclick="delItem('deleteUser','${u.id}')" style="background:#ef4444;color:#fff;border:none;padding:6px 11px;border-radius:6px;cursor:pointer;font-weight:bold;">X</button></div>`;
         return `<tr><td>${u.id}</td><td style="white-space:nowrap;"><strong>${u.name}</strong></td><td>${u.role==='teacher'?'Ուսուցիչ':u.role==='student'?'Աշակերտ':'Ադմին'}</td><td>${u.extra}</td><td><code>${u.username}</code></td><td><code>${u.password}</code></td><td>${actions}</td></tr>`;
     }).join('');
+}
+
+async function addWeeklyTemplate(e) {
+    e.preventDefault();
+    const dayNum = document.getElementById('wtDay').value;
+    await post({
+        action: "addWeeklyTemplate",
+        id: Math.floor(1000 + Math.random() * 9000),
+        dayNum,
+        dayName: DAY_MAP[dayNum],
+        lesson: document.getElementById('wtLesson').value,
+        teacher: document.getElementById('wtTeacher').value,
+        className: document.getElementById('wtClass').value,
+        subject: document.getElementById('wtSub').value
+    });
+    setTimeout(init, 1000);
+}
+
+async function publishSchedule(e) {
+    e.preventDefault();
+    if (!(allData.weeklyTemplates || []).length) {
+        return alert("Նախ կազմեք շաբաթվա հիմնական դասացուցակը (Քայլ Ա)։");
+    }
+    const startDate = document.getElementById('pubStart').value;
+    const endDate = document.getElementById('pubEnd').value;
+    if (startDate > endDate) return alert("Սկզբի ամսաթիվը չի կարող մեծ լինել ավարտի ամսաթվից։");
+
+    const btn = document.getElementById('btnPublish');
+    btn.disabled = true; btn.innerText = "Հայտարարվում է...";
+    await post({ action: "publishWeeklySchedule", startDate, endDate });
+    setTimeout(() => {
+        btn.disabled = false; btn.innerText = "Հայտարարել դասացուցակը";
+        init();
+        alert(`Դասացուցակը հաջողությամբ հայտարարվեց ${startDate} — ${endDate} ժամանակահատվածի համար։`);
+    }, 1500);
+}
+
+async function clearRangePrompt() {
+    const startDate = document.getElementById('pubStart').value;
+    const endDate = document.getElementById('pubEnd').value;
+    if (!startDate || !endDate) return alert("Նախ վերևում ընտրեք սկզբի և ավարտի ամսաթվերը։");
+    if (confirm(`Ջնջե՞լ ${startDate} — ${endDate} ընկած բոլոր հայտարարված դասերը։`)) {
+        await post({ action: "clearScheduleRange", startDate, endDate });
+        setTimeout(init, 1200);
+    }
 }
 
 function openEditUser(id) {
@@ -275,7 +375,6 @@ async function addTeacher(e) {
     setTimeout(init, 1000);
 }
 async function addStudent(e) { e.preventDefault(); await post({ action: "addUser", id: Math.floor(100 + Math.random()*900), name: document.getElementById('sName').value.trim(), role: "student", extra: document.getElementById('sClass').value, username: document.getElementById('sUser').value.trim(), password: document.getElementById('sPass').value.trim() }); e.target.reset(); setTimeout(init, 1000); }
-async function addSchedule(e) { e.preventDefault(); await post({ action: "addSchedule", id: Math.floor(1000 + Math.random()*9000), date: document.getElementById('schDate').value, lesson: document.getElementById('schLesson').value, teacher: document.getElementById('schTeacher').value, className: document.getElementById('schClass').value, subject: document.getElementById('schSub').value }); e.target.reset(); setTimeout(init, 1000); }
 async function delItem(action, id) { if (confirm("Ջնջե՞լ այս տողը Excel-ից։")) { await post({ action, id }); setTimeout(init, 1000); } }
 init();
 </script>
