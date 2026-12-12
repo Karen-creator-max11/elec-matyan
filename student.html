@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Կարենց Ավագ Դպրոց — Աշակերտի Օրագիր</title><link rel="stylesheet" href="style.css?v=2">
+    <style>
+        .stats-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 22px; }
+        .stat-box { background: linear-gradient(135deg,#eff6ff,#dbeafe); border: 1.5px solid #93c5fd; color: #1e3a8a; padding: 15px 18px; border-radius: 12px; font-weight: 800; font-size: 14.5px; display: flex; align-items: center; }
+        
+        /* Կիսամյակային գնահատականների կոճակ (նախկին ՄՈԳ-ի տեղում) */
+        .btn-sem-open {
+            background: linear-gradient(135deg, #d97706, #f59e0b); color: #ffffff; border: none;
+            padding: 15px 18px; border-radius: 12px; font-weight: 800; font-size: 14.5px;
+            cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;
+            box-shadow: 0 6px 16px rgba(245, 158, 11, 0.28); transition: all 0.15s ease;
+        }
+        .btn-sem-open:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(245, 158, 11, 0.38); }
+
+        .filters { display: grid; grid-template-columns: 1fr 1.5fr; gap: 16px; background: linear-gradient(135deg,#eff6ff,#dbeafe); padding: 18px; border-radius: 14px; border: 1.5px solid #93c5fd; margin-bottom: 24px; }
+        .day-card { background: #fff; border: 1.5px solid #cbd5e1; border-radius: 14px; margin-bottom: 18px; overflow: hidden; box-shadow: 0 4px 12px rgba(15,23,42,0.04); }
+        .day-header { background: linear-gradient(90deg, #1e3a8a, #2563eb); color: #fff; padding: 11px 18px; display: flex; justify-content: space-between; align-items: center; font-weight: 700; font-size: 15px; }
+        .day-header span { color: #fde68a; font-size: 13.5px; }
+        .day-card table { margin: 0; border: none; border-radius: 0; box-shadow: none; }
+        .alert-msg { background: #fef2f2; color: #b91c1c; border: 1.5px solid #fecaca; padding: 26px; border-radius: 14px; text-align: center; font-weight: 700; font-size: 16px; }
+
+        /* Կիսամյակային գնահատականների բացվող պատուհան (Modal) */
+        .modal-bg { display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.62); backdrop-filter: blur(3px); z-index: 999; align-items: center; justify-content: center; padding: 20px; }
+        .modal-box { background: #fff; width: 100%; max-width: 780px; max-height: 88vh; overflow-y: auto; border-radius: 18px; padding: 26px; box-shadow: 0 25px 50px rgba(0,0,0,0.32); border-top: 5px solid #f59e0b; }
+        .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; border-bottom: 1.5px solid #e2e8f0; padding-bottom: 12px; }
+        .close-btn { background: #fee2e2; color: #b91c1c; border: none; width: 34px; height: 34px; border-radius: 8px; font-weight: 800; font-size: 16px; cursor: pointer; }
+        .modal-box th { background: #b45309; }
+
+        @media (max-width: 768px) { .stats-bar, .filters { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+<div class="navbar">
+    <div class="brand"><div class="brand-logo">ԿԱԴ</div><div><div class="brand-title">Կարենց Ավագ Դպրոց</div><div class="brand-sub" id="sTitle">Աշակերտի Օրագիր</div></div></div>
+    <button onclick="logout()">Ելք</button>
+</div>
+<div class="container">
+    <div class="stats-bar">
+        <div class="stat-box" id="sClassBox">Դասարան՝ -</div>
+        <button class="btn-sem-open" onclick="openSemModal()">★ Կիսամյակային գնահատականներ</button>
+        <div class="stat-box" id="sAbsBox" style="background:linear-gradient(135deg,#fef2f2,#fee2e2);border-color:#fca5a5;color:#991b1b;">Ընդհանուր Բացակայություններ՝ 0</div>
+    </div>
+
+    <div class="filters">
+        <div class="form-group" style="margin:0;"><label>Ընտրել Ամիսը</label><input type="month" id="selMonth" onchange="buildWeeks()"></div>
+        <div class="form-group" style="margin:0;"><label>Ընտրել Շաբաթը (Երկուշաբթի – Շաբաթ)</label><select id="selWeek" onchange="renderDiary()"></select></div>
+    </div>
+
+    <div id="diaryArea"><p style="text-align:center;color:#64748b;padding:20px;">Բեռնվում է Excel-ից...</p></div>
+</div>
+
+<!-- ԿԻՍԱՄՅԱԿԱՅԻՆ ԳՆԱՀԱՏԱԿԱՆՆԵՐԻ ԲԱՑՎՈՂ ՊԱՏՈՒՀԱՆ -->
+<div id="semModal" class="modal-bg" onclick="if(event.target===this) closeSemModal()">
+    <div class="modal-box">
+        <div class="modal-head">
+            <div>
+                <h3 style="margin:0;color:#92400e;">★ Կիսամյակային Ամփոփիչ Գնահատականներ</h3>
+                <p style="margin:4px 0 0;font-size:13.5px;color:#64748b;">Ուսուցիչների կողմից հաստատված կիսամյակային արդյունքներ</p>
+            </div>
+            <button class="close-btn" onclick="closeSemModal()">✕</button>
+        </div>
+        <div id="semGradesArea"><p style="color:#92400e;font-size:14px;">Բեռնվում է...</p></div>
+        <div style="display:flex;justify-content:flex-end;margin-top:20px;padding-top:14px;border-top:1px solid #e2e8f0;">
+            <button onclick="closeSemModal()" style="background:#e2e8f0;color:#334155;border:none;padding:10px 22px;border-radius:10px;font-weight:700;cursor:pointer;">Փակել պատուհանը</button>
+        </div>
+    </div>
+</div>
+
+<script>
+const URL = "https://script.google.com/macros/s/AKfycbzYeQPdLb1KWoFD7zB5MIs7V3E09A0reZ5cU-QiCLaiFd3bfchcIk_-aYnr2FNxcwQI/exec";
+const me = JSON.parse(localStorage.getItem('current_user'));
+if (!me || me.role !== 'student') window.location.href = 'index.html';
+document.getElementById('sTitle').innerText = `Աշակերտ՝ ${me.name}`;
+document.getElementById('sClassBox').innerText = `Դասարան՝ ${me.extra}`;
+document.getElementById('selMonth').value = new Date().toISOString().slice(0, 7);
+function logout() { localStorage.removeItem('current_user'); window.location.href = 'index.html'; }
+
+const DAY_NAMES = ["Կիրակի", "Երկուշաբթի", "Երեքշաբթի", "Չորեքշաբթի", "Հինգշաբթի", "Ուրբաթ", "Շաբաթ"];
+let db = { users: [], schedules: [], grades: [], semesterGrades: [] };
+
+function openSemModal() {
+    document.getElementById('semModal').style.display = 'flex';
+}
+
+function closeSemModal() {
+    document.getElementById('semModal').style.display = 'none';
+}
+
+function buildWeeks() {
+    const val = document.getElementById('selMonth').value;
+    if (!val) return;
+    const [y, m] = val.split('-').map(Number);
+    const firstDay = new Date(y, m - 1, 1), lastDay = new Date(y, m, 0);
+
+    let cur = new Date(firstDay);
+    const dow = cur.getDay();
+    cur.setDate(cur.getDate() - (dow === 0 ? 6 : dow - 1));
+
+    const weeks = [], todayStr = new Date().toISOString().slice(0, 10);
+    let selectedIdx = 0;
+
+    while (cur <= lastDay) {
+        const mon = new Date(cur);
+        const sat = new Date(cur); sat.setDate(sat.getDate() + 5);
+        const startStr = fmtDate(mon), endStr = fmtDate(sat);
+        if (todayStr >= startStr && todayStr <= endStr) selectedIdx = weeks.length;
+        weeks.push({ start: startStr, end: endStr, label: `${startStr}  —  ${endStr} (Երկ – Շբթ)` });
+        cur.setDate(cur.getDate() + 7);
+    }
+
+    document.getElementById('selWeek').innerHTML = weeks.map((w, idx) => `<option value="${w.start}|${w.end}" ${idx === selectedIdx ? 'selected' : ''}>${w.label}</option>`).join('');
+    renderDiary();
+}
+
+function fmtDate(d) {
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
+
+async function initStudent() {
+    db = await (await fetch(URL + "?action=getAll&t=" + Date.now())).json();
+    const meFresh = (db.users || []).find(u => String(u.id) === String(me.id)) || me;
+    const myClass = meFresh.extra;
+    document.getElementById('sClassBox').innerText = `Դասարան՝ ${myClass}`;
+
+    const myGrades = db.grades.filter(g => String(g.studentId) === String(me.id));
+    let absCount = 0;
+    myGrades.forEach(g => { if (g.value === 'բ') absCount++; });
+    document.getElementById('sAbsBox').innerText = `Ընդհանուր Բացակայություններ՝ ${absCount}`;
+
+    const mySem = (db.semesterGrades || []).filter(s => String(s.studentId) === String(me.id));
+    document.getElementById('semGradesArea').innerHTML = mySem.length
+        ? `<table><thead><tr><th>Առարկա</th><th>Միջին Բալ</th><th>Կիսամյակային Գնահատական</th><th>Ուսուցիչ</th><th>Ամսաթիվ</th></tr></thead><tbody>` + mySem.map(s => `<tr><td><strong>${s.subject}</strong></td><td>${s.avg}</td><td><span class="grade-badge" style="font-size:15px;background:#fef08a;color:#854d0e;border-color:#f59e0b;">${s.finalGrade}</span></td><td>${s.teacher}</td><td>${s.date}</td></tr>`).join('') + `</tbody></table>`
+        : `<p style="color:#92400e;font-size:14.5px;font-weight:600;text-align:center;padding:18px;">Ուսուցիչների կողմից կիսամյակային գնահատականներ դեռ չեն ամփոփվել։</p>`;
+
+    buildWeeks();
+}
+
+function renderDiary() {
+    const meFresh = (db.users || []).find(u => String(u.id) === String(me.id)) || me;
+    const myClass = meFresh.extra;
+    const weekVal = document.getElementById('selWeek').value, area = document.getElementById('diaryArea');
+    if (!weekVal) return;
+    const [startStr, endStr] = weekVal.split('|');
+
+    const weekLessons = db.schedules.filter(s => s.className === myClass && s.date >= startStr && s.date <= endStr).sort((a, b) => a.date.localeCompare(b.date) || a.lesson.localeCompare(b.lesson));
+    if (weekLessons.length === 0) { area.innerHTML = `<div class="alert-msg">Ընտրված շաբաթվա (${startStr} — ${endStr}) համար գրանցված դասեր չկան։</div>`; return; }
+
+    const byDate = {};
+    weekLessons.forEach(l => {
+        if (new Date(l.date + "T00:00:00").getDay() === 0) return;
+        if (!byDate[l.date]) byDate[l.date] = [];
+        byDate[l.date].push(l);
+    });
+
+    const dates = Object.keys(byDate).sort();
+    if (dates.length === 0) { area.innerHTML = `<div class="alert-msg">Ընտրված շաբաթվա (Երկուշաբթի – Շաբաթ) համար գրանցված դասեր չկան։</div>`; return; }
+
+    area.innerHTML = dates.map(dateStr => {
+        const dayName = DAY_NAMES[new Date(dateStr + "T00:00:00").getDay()];
+        const rows = byDate[dateStr].map(l => {
+            const gFound = db.grades.find(g => g.date === l.date && g.lesson === l.lesson && g.className === myClass && g.subject === l.subject && String(g.studentId) === String(me.id));
+            const val = gFound ? gFound.value : "";
+            const badge = val === 'բ' ? `<span class="absent-badge">բ (Բացակա)</span>` : (val ? `<span class="grade-badge">${val}</span>` : `<span style="color:#94a3b8;font-weight:600;">—</span>`);
+            return `<tr><td style="width:170px;"><strong>${l.lesson}</strong></td><td><strong>${l.subject}</strong></td><td>${l.teacher}</td><td style="text-align:center;width:160px;">${badge}</td></tr>`;
+        }).join('');
+
+        return `<div class="day-card"><div class="day-header"><div>${dayName}</div><span>${dateStr}</span></div><table><thead><tr><th>Դասաժամ</th><th>Առարկա</th><th>Ուսուցիչ</th><th style="text-align:center;">Գնահատական / Բացակա</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+    }).join('');
+}
+
+initStudent();
+</script>
+</body>
+</html>

@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Կարենց Ավագ Դպրոց — Ադմին</title><link rel="stylesheet" href="style.css?v=2">
+    <style>
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 15px; }
+        .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
+        .card { background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 14px; padding: 20px; margin-bottom: 22px; }
+        .cb-list { display: flex; flex-wrap: wrap; gap: 8px; background: #fff; padding: 10px; border: 1.5px solid #cbd5e1; border-radius: 10px; }
+        .cb-item { background: #dbeafe; color: #1e3a8a; font-weight: 600; padding: 4px 10px; border-radius: 6px; font-size: 13.5px; cursor: pointer; }
+        .cb-item input { width: auto; margin-right: 5px; }
+        .sem-banner { display: flex; justify-content: space-between; align-items: center; background: linear-gradient(135deg,#fefce8,#fef08a); border: 2px solid #f59e0b; padding: 18px 24px; border-radius: 14px; margin-bottom: 22px; flex-wrap: wrap; gap: 12px; }
+        .sem-btns { display: flex; gap: 10px; flex-wrap: wrap; }
+        .btn-open-sem { background: linear-gradient(135deg,#047857,#10b981); color: #fff; border: none; padding: 11px 18px; border-radius: 10px; font-weight: 700; cursor: pointer; }
+        .btn-close-sem { background: linear-gradient(135deg,#dc2626,#ef4444); color: #fff; border: none; padding: 11px 18px; border-radius: 10px; font-weight: 700; cursor: pointer; }
+        .btn-open-sem:disabled, .btn-close-sem:disabled { opacity: 0.45; cursor: not-allowed; }
+        .btn-edit { background: #2563eb; color: #fff; border: none; padding: 5px 11px; border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 12.5px; margin-right: 5px; }
+        .btn-edit:hover { background: #1d4ed8; }
+        .modal-bg { display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.6); backdrop-filter: blur(3px); z-index: 999; align-items: center; justify-content: center; padding: 20px; }
+        .modal-box { background: #fff; width: 100%; max-width: 520px; max-height: 90vh; overflow-y: auto; border-radius: 16px; padding: 24px; box-shadow: 0 25px 50px rgba(0,0,0,0.3); border-top: 5px solid #2563eb; }
+        .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; border-bottom: 1px solid #e2e8f0; padding-bottom: 10px; }
+        .close-btn { background: #fee2e2; color: #b91c1c; border: none; width: 32px; height: 32px; border-radius: 8px; font-weight: 800; cursor: pointer; }
+    </style>
+</head>
+<body>
+<div class="navbar">
+    <div class="brand"><div class="brand-logo">ԿԱԴ</div><div><div class="brand-title">Կարենց Ավագ Դպրոց</div><div class="brand-sub">Ադմինիստրատորի Վահանակ</div></div></div>
+    <button onclick="logout()">Ելք</button>
+</div>
+<div class="container">
+
+    <div class="sem-banner">
+        <div>
+            <h3 style="margin:0;color:#854d0e;">Կիսամյակի Ամփոփման Կառավարում</h3>
+            <p id="semStatusText" style="margin:4px 0 0;font-size:14px;color:#713f12;font-weight:700;">Բեռնվում է...</p>
+        </div>
+        <div class="sem-btns">
+            <button id="btnOpenSem" class="btn-open-sem" onclick="setSemesterState(true)">Բացել կիսամյակի ամփոփումը</button>
+            <button id="btnCloseSem" class="btn-close-sem" onclick="setSemesterState(false)">Փակել կիսամյակի ամփոփումը</button>
+        </div>
+    </div>
+
+    <div class="card" style="background:linear-gradient(135deg,#eff6ff,#dbeafe);border-color:#93c5fd;">
+        <h3>1. Դպրոցի Դասարաններ և Առարկաներ</h3>
+        <div class="grid-2">
+            <form onsubmit="addMeta(event,'addClass','newClass')" style="display:flex;gap:8px;"><input id="newClass" required placeholder="Նոր դասարան (օր.՝ 10-րդ Ա)"><button class="btn-primary" style="width:auto;margin:0;">+ Ավելացնել</button></form>
+            <form onsubmit="addMeta(event,'addSubject','newSub')" style="display:flex;gap:8px;"><input id="newSub" required placeholder="Նոր առարկա (օր.՝ Մաթեմատիկա)"><button class="btn-primary" style="width:auto;margin:0;">+ Ավելացնել</button></form>
+        </div>
+    </div>
+
+    <div class="grid-2">
+        <div class="card">
+            <h3>2. Գրանցել Ուսուցիչ</h3>
+            <form onsubmit="addTeacher(event)">
+                <div class="form-group"><label>Անուն Ազգանուն</label><input id="tName" required></div>
+                <div class="form-group"><label>Առարկա</label><select id="tSub" required></select></div>
+                <div class="form-group"><label>Դասարաններ</label><div id="tClasses" class="cb-list"></div></div>
+                <div class="form-group"><label>Login</label><input id="tUser" required></div>
+                <div class="form-group"><label>Password</label><input id="tPass" required></div>
+                <button class="btn-primary">Գրանցել Ուսուցչին</button>
+            </form>
+        </div>
+        <div class="card">
+            <h3>3. Գրանցել Աշակերտ</h3>
+            <form onsubmit="addStudent(event)">
+                <div class="form-group"><label>Անուն Ազգանուն</label><input id="sName" required></div>
+                <div class="form-group"><label>Դասարան</label><select id="sClass" required></select></div>
+                <div class="form-group"><label>Login</label><input id="sUser" required></div>
+                <div class="form-group"><label>Password</label><input id="sPass" required></div>
+                <button class="btn-primary" style="background:linear-gradient(135deg,#047857,#10b981);">Գրանցել Աշակերտին</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="card" style="background:linear-gradient(135deg,#f0fdf4,#dcfce7);border-color:#86efac;">
+        <h3>4. Ստեղծել Դասացուցակ (Կալենդարով)</h3>
+        <form onsubmit="addSchedule(event)" class="grid-3">
+            <div class="form-group"><label>Ուսուցիչ</label><select id="schTeacher" required></select></div>
+            <div class="form-group"><label>Դասարան</label><select id="schClass" required></select></div>
+            <div class="form-group"><label>Առարկա</label><select id="schSub" required></select></div>
+            <div class="form-group"><label>Օր (Կալենդար)</label><input type="date" id="schDate" required></div>
+            <div class="form-group"><label>Դասաժամ</label><select id="schLesson"><option value="1-ին ժամ (09:00)">1-ին ժամ (09:00)</option><option value="2-րդ ժամ (09:55)">2-րդ ժամ (09:55)</option><option value="3-րդ ժամ (10:55)">3-րդ ժամ (10:55)</option><option value="4-րդ ժամ (11:50)">4-րդ ժամ (11:50)</option><option value="5-րդ ժամ (12:45)">5-րդ ժամ (12:45)</option><option value="6-րդ ժամ (13:40)">6-րդ ժամ (13:40)</option></select></div>
+            <div class="form-group" style="display:flex;align-items:flex-end;"><button class="btn-primary" style="margin:0;background:linear-gradient(135deg,#15803d,#22c55e);">Ավելացնել Դասացուցակ</button></div>
+        </form>
+    </div>
+
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:25px;">
+        <h3 style="margin:0;">Հաստատված Դասացուցակ</h3>
+        <button onclick="init()" style="background:#1e3a8a;color:#fff;border:none;padding:9px 16px;border-radius:8px;cursor:pointer;font-weight:600;">Թարմացնել տվյալները</button>
+    </div>
+    <table><thead><tr><th>Ամսաթիվ</th><th>Դասաժամ</th><th>Ուսուցիչ</th><th>Դասարան</th><th>Առարկա</th><th>Ջնջել</th></tr></thead><tbody id="schTable"></tbody></table>
+
+    <h3 style="margin-top:35px;">Գրանցված Ուսուցիչներ և Աշակերտներ</h3>
+    <table><thead><tr><th>ID</th><th>Անուն</th><th>Դեր</th><th>Դասարան / Առարկա</th><th>Login</th><th>Password</th><th>Գործողություն</th></tr></thead><tbody id="uTable"></tbody></table>
+</div>
+
+<div id="editModal" class="modal-bg" onclick="if(event.target===this) closeEditModal()">
+    <div class="modal-box">
+        <div class="modal-head">
+            <h3 id="editModalTitle" style="margin:0;color:#1e3a8a;">Փոփոխել տվյալները</h3>
+            <button class="close-btn" onclick="closeEditModal()">✕</button>
+        </div>
+        <form onsubmit="submitEditUser(event)">
+            <input type="hidden" id="editId">
+            <input type="hidden" id="editRole">
+            <div class="form-group"><label>Անուն Ազգանուն</label><input id="editName" required></div>
+
+            <div id="editTeacherFields" style="display:none;">
+                <div class="form-group"><label>Դասավանդվող Առարկա</label><select id="editTSub"></select></div>
+                <div class="form-group"><label>Դասավանդվող Դասարաններ</label><div id="editTClasses" class="cb-list"></div></div>
+            </div>
+
+            <div id="editStudentFields" style="display:none;">
+                <div class="form-group"><label>Դասարան</label><select id="editSClass"></select></div>
+            </div>
+
+            <div class="form-group"><label>Login</label><input id="editUser" required></div>
+            <div class="form-group"><label>Password</label><input id="editPass" required></div>
+
+            <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:18px;">
+                <button type="button" onclick="closeEditModal()" style="background:#e2e8f0;color:#334155;border:none;padding:10px 18px;border-radius:8px;font-weight:700;cursor:pointer;">Չեղարկել</button>
+                <button type="submit" id="btnSaveEdit" class="btn-primary" style="width:auto;margin:0;">Պահպանել փոփոխությունները</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+const URL = "https://script.google.com/macros/s/AKfycbzYeQPdLb1KWoFD7zB5MIs7V3E09A0reZ5cU-QiCLaiFd3bfchcIk_-aYnr2FNxcwQI/exec";
+const me = JSON.parse(localStorage.getItem('current_user'));
+if (!me || me.role !== 'admin') window.location.href = 'index.html';
+function logout() { localStorage.removeItem('current_user'); window.location.href = 'index.html'; }
+const post = (data) => fetch(URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) });
+
+let allData = { users: [], classes: [], subjects: [], schedules: [], semesterOpen: false };
+
+function updateSemUI(isOpen) {
+    document.getElementById('semStatusText').innerHTML = isOpen
+        ? "Ներկա կարգավիճակ՝ <span style='color:#047857;'>ԲԱՑ Է (Ուսուցիչները կարող են ամփոփել)</span>"
+        : "Ներկա կարգավիճակ՝ <span style='color:#dc2626;'>ՓԱԿ Է (Ամփոփումը արգելված է)</span>";
+    document.getElementById('btnOpenSem').disabled = isOpen;
+    document.getElementById('btnCloseSem').disabled = !isOpen;
+}
+
+async function init() {
+    allData = await (await fetch(URL + "?action=getAll&t=" + Date.now())).json();
+    updateSemUI(Boolean(allData.semesterOpen));
+
+    const subOpts = '<option value="">-- Ընտրեք --</option>' + allData.subjects.map(s => `<option value="${s}">${s}</option>`).join('');
+    const clsOpts = '<option value="">-- Ընտրեք --</option>' + allData.classes.map(c => `<option value="${c}">${c}</option>`).join('');
+    const teachers = allData.users.filter(u => u.role === 'teacher');
+
+    document.getElementById('tSub').innerHTML = subOpts; document.getElementById('schSub').innerHTML = subOpts;
+    document.getElementById('sClass').innerHTML = clsOpts; document.getElementById('schClass').innerHTML = clsOpts;
+    document.getElementById('schTeacher').innerHTML = '<option value="">-- Ընտրեք --</option>' + teachers.map(t => `<option value="${t.name}">${t.name}</option>`).join('');
+    document.getElementById('tClasses').innerHTML = allData.classes.length ? allData.classes.map(c => `<label class="cb-item"><input type="checkbox" name="tc" value="${c}">${c}</label>`).join('') : 'Նախ ավելացրեք դասարան';
+
+    document.getElementById('schTable').innerHTML = allData.schedules.map(s => `<tr><td><strong>${s.date}</strong></td><td>${s.lesson}</td><td>${s.teacher}</td><td>${s.className}</td><td>${s.subject}</td><td><button onclick="delItem('deleteSchedule','${s.id}')" style="background:#ef4444;color:#fff;border:none;padding:5px 10px;border-radius:6px;cursor:pointer;font-weight:bold;">X</button></td></tr>`).join('');
+    document.getElementById('uTable').innerHTML = allData.users.map(u => {
+        const actions = u.role === 'admin'
+            ? '-'
+            : `<button class="btn-edit" onclick="openEditUser('${u.id}')">Փոփոխել</button><button onclick="delItem('deleteUser','${u.id}')" style="background:#ef4444;color:#fff;border:none;padding:5px 10px;border-radius:6px;cursor:pointer;font-weight:bold;">X</button>`;
+        return `<tr><td>${u.id}</td><td><strong>${u.name}</strong></td><td>${u.role==='teacher'?'Ուսուցիչ':u.role==='student'?'Աշակերտ':'Ադմին'}</td><td>${u.extra}</td><td><code>${u.username}</code></td><td><code>${u.password}</code></td><td>${actions}</td></tr>`;
+    }).join('');
+}
+
+function openEditUser(id) {
+    const u = allData.users.find(x => String(x.id) === String(id));
+    if (!u) return;
+
+    document.getElementById('editId').value = u.id;
+    document.getElementById('editRole').value = u.role;
+    document.getElementById('editName').value = u.name;
+    document.getElementById('editUser').value = u.username;
+    document.getElementById('editPass').value = u.password;
+
+    if (u.role === 'teacher') {
+        document.getElementById('editModalTitle').innerText = `Փոփոխել Ուսուցչի տվյալները (ID: ${u.id})`;
+        document.getElementById('editTeacherFields').style.display = 'block';
+        document.getElementById('editStudentFields').style.display = 'none';
+
+        let curSub = u.extra, curClasses = [];
+        if (u.extra.includes('(')) {
+            const parts = u.extra.split('(');
+            curSub = parts[0].trim();
+            curClasses = parts[1].replace(')', '').split(',').map(c => c.trim());
+        }
+
+        document.getElementById('editTSub').innerHTML = allData.subjects.map(s => `<option value="${s}" ${s === curSub ? 'selected' : ''}>${s}</option>`).join('');
+        document.getElementById('editTClasses').innerHTML = allData.classes.map(c => `<label class="cb-item"><input type="checkbox" name="edit_tc" value="${c}" ${curClasses.includes(c) ? 'checked' : ''}>${c}</label>`).join('');
+    } else {
+        document.getElementById('editModalTitle').innerText = `Փոփոխել Աշակերտի տվյալները (ID: ${u.id})`;
+        document.getElementById('editTeacherFields').style.display = 'none';
+        document.getElementById('editStudentFields').style.display = 'block';
+        document.getElementById('editSClass').innerHTML = allData.classes.map(c => `<option value="${c}" ${c === u.extra ? 'selected' : ''}>${c}</option>`).join('');
+    }
+
+    document.getElementById('editModal').style.display = 'flex';
+}
+
+function closeEditModal() {
+    document.getElementById('editModal').style.display = 'none';
+}
+
+async function submitEditUser(e) {
+    e.preventDefault();
+    const id = document.getElementById('editId').value;
+    const role = document.getElementById('editRole').value;
+    const name = document.getElementById('editName').value.trim();
+    const username = document.getElementById('editUser').value.trim();
+    const password = document.getElementById('editPass').value.trim();
+    let extra = "";
+
+    if (role === 'teacher') {
+        const sub = document.getElementById('editTSub').value;
+        const cls = Array.from(document.querySelectorAll('input[name="edit_tc"]:checked')).map(c => c.value);
+        if (!cls.length) return alert("Ընտրեք գոնե մեկ դասարան։");
+        extra = `${sub} (${cls.join(', ')})`;
+    } else {
+        extra = document.getElementById('editSClass').value;
+    }
+
+    const btn = document.getElementById('btnSaveEdit');
+    btn.disabled = true; btn.innerText = "Պահպանվում է...";
+    await post({ action: "editUser", id, name, role, extra, username, password });
+    btn.disabled = false; btn.innerText = "Պահպանել փոփոխությունները";
+    closeEditModal();
+    setTimeout(init, 1000);
+}
+
+async function setSemesterState(state) {
+    updateSemUI(state);
+    await post({ action: "toggleSemester", value: state ? "true" : "false" });
+    alert(state ? "Կիսամյակի ամփոփումը ԲԱՑՎԵՑ ուսուցիչների համար։" : "Կիսամյակի ամփոփումը ՓԱԿՎԵՑ։");
+}
+
+async function addMeta(e, action, inputId) { e.preventDefault(); const inp = document.getElementById(inputId); await post(action === 'addClass' ? { action, className: inp.value.trim() } : { action, subjectName: inp.value.trim() }); inp.value = ''; setTimeout(init, 1000); }
+async function addTeacher(e) { e.preventDefault(); const cls = Array.from(document.querySelectorAll('input[name="tc"]:checked')).map(c => c.value); if (!cls.length) return alert("Ընտրեք գոնե մեկ դասարան։"); await post({ action: "addUser", id: Math.floor(100 + Math.random()*900), name: document.getElementById('tName').value.trim(), role: "teacher", extra: `${document.getElementById('tSub').value} (${cls.join(', ')})`, username: document.getElementById('tUser').value.trim(), password: document.getElementById('tPass').value.trim() }); e.target.reset(); setTimeout(init, 1000); }
+async function addStudent(e) { e.preventDefault(); await post({ action: "addUser", id: Math.floor(100 + Math.random()*900), name: document.getElementById('sName').value.trim(), role: "student", extra: document.getElementById('sClass').value, username: document.getElementById('sUser').value.trim(), password: document.getElementById('sPass').value.trim() }); e.target.reset(); setTimeout(init, 1000); }
+async function addSchedule(e) { e.preventDefault(); await post({ action: "addSchedule", id: Math.floor(1000 + Math.random()*9000), date: document.getElementById('schDate').value, lesson: document.getElementById('schLesson').value, teacher: document.getElementById('schTeacher').value, className: document.getElementById('schClass').value, subject: document.getElementById('schSub').value }); e.target.reset(); setTimeout(init, 1000); }
+async function delItem(action, id) { if (confirm("Ջնջե՞լ այս տողը Excel-ից։")) { await post({ action, id }); setTimeout(init, 1000); } }
+init();
+</script>
+</body>
+</html>

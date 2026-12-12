@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Կարենց Ավագ Դպրոց — Մուտք</title><link rel="stylesheet" href="style.css?v=2">
+</head>
+<body>
+<div class="login-wrap">
+    <div class="login-box">
+        <div style="text-align:center;margin-bottom:26px;">
+            <div class="brand-logo" style="width:64px;height:64px;font-size:24px;margin:0 auto 14px;border-radius:16px;">ԿԱԴ</div>
+            <h2 style="margin:0;font-size:22px;color:#1e3a8a;">Կարենց Ավագ Դպրոց</h2>
+            <p style="color:#d97706;font-weight:700;font-size:13px;margin-top:4px;letter-spacing:0.5px;">ԷԼԵԿՏՐՈՆԱՅԻՆ ՄԱՏՅԱՆ</p>
+        </div>
+        <form onsubmit="login(event)">
+            <div class="form-group"><label>Մուտքանուն (Login)</label><input type="text" id="username" required placeholder="Մուտքագրեք մուտքանունը"></div>
+            <div class="form-group"><label>Գաղտնաբառ (Password)</label><input type="password" id="password" required placeholder="••••••••"></div>
+            <button type="submit" class="btn-primary" style="margin-top:10px;">Մուտք համակարգ</button>
+        </form>
+    </div>
+</div>
+<script>
+const URL = "https://script.google.com/macros/s/AKfycbzYeQPdLb1KWoFD7zB5MIs7V3E09A0reZ5cU-QiCLaiFd3bfchcIk_-aYnr2FNxcwQI/exec";
+async function login(e) {
+    e.preventDefault();
+    const u = document.getElementById('username').value.trim(), p = document.getElementById('password').value.trim(), btn = e.target.querySelector('button');
+    btn.disabled = true; btn.innerText = "Ստուգվում է...";
+    try {
+        const users = await (await fetch(URL + "?t=" + Date.now())).json();
+        const user = users.find(x => x.username === u && x.password === p);
+        if (user) { localStorage.setItem('current_user', JSON.stringify(user)); window.location.href = user.role + '.html'; }
+        else alert('Սխալ մուտքանուն կամ գաղտնաբառ։');
+    } catch { alert('Կապի սխալ Google Sheets-ի հետ։'); }
+    btn.disabled = false; btn.innerText = "Մուտք համակարգ";
+}
+</script>
+</body>
+</html>
