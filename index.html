@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="hy">
 <head>
-    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Կարենց Ավագ Դպրոց — Մուտք</title><link rel="stylesheet" href="style.css?v=2">
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>Կարենց Ավագ Դպրոց — Մուտք</title><link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 <div class="login-wrap">
@@ -13,8 +13,8 @@
             <p style="color:#d97706;font-weight:700;font-size:13px;margin-top:4px;letter-spacing:0.5px;">ԷԼԵԿՏՐՈՆԱՅԻՆ ՄԱՏՅԱՆ</p>
         </div>
         <form onsubmit="login(event)">
-            <div class="form-group"><label>Մուտքանուն (Login)</label><input type="text" id="username" required placeholder="Մուտքագրեք մուտքանունը"></div>
-            <div class="form-group"><label>Գաղտնաբառ (Password)</label><input type="password" id="password" required placeholder="••••••••"></div>
+            <div class="form-group"><label>Մուտքանուն (Login)</label><input type="text" id="username" autocomplete="username" required placeholder="Մուտքագրեք մուտքանունը"></div>
+            <div class="form-group"><label>Գաղտնաբառ (Password)</label><input type="password" id="password" autocomplete="current-password" required placeholder="••••••••"></div>
             <button type="submit" class="btn-primary" style="margin-top:10px;">Մուտք համակարգ</button>
         </form>
     </div>

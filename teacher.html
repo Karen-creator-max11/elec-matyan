@@ -1,16 +1,16 @@
 <!DOCTYPE html>
 <html lang="hy">
 <head>
-    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
     <title>Կարենց Ավագ Դպրոց — Էլեկտրոնային Մատյան</title>
     <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; -webkit-tap-highlight-color: transparent; }
         body { display: flex; min-height: 100vh; background: #f8fafc; color: #0f172a; }
 
         .sidebar {
             width: 245px; min-width: 245px; background: #0f172a; color: #f8fafc;
             display: flex; flex-direction: column; justify-content: space-between;
-            padding: 26px 16px; position: sticky; top: 0; height: 100vh;
+            padding: 26px 16px; position: sticky; top: 0; height: 100vh; z-index: 20;
         }
         .sb-title {
             font-size: 16px; font-weight: 800; letter-spacing: 0.6px; line-height: 1.4;
@@ -27,11 +27,11 @@
         .sb-user { font-size: 13px; color: #cbd5e1; font-weight: 600; margin-bottom: 10px; padding: 0 8px; }
         .btn-logout {
             width: 100%; background: #1e293b; color: #f87171; border: 1px solid #334155;
-            padding: 10px; border-radius: 8px; font-weight: 700; cursor: pointer; transition: 0.15s;
+            padding: 10px 14px; border-radius: 8px; font-weight: 700; cursor: pointer; transition: 0.15s;
         }
         .btn-logout:hover { background: #dc2626; color: #fff; border-color: #dc2626; }
 
-        .main-content { flex: 1; padding: 34px 42px; overflow-x: hidden; }
+        .main-content { flex: 1; padding: 34px 42px; overflow-x: hidden; min-width: 0; }
         .school-sub { color: #dc2626; font-size: 14px; font-weight: 700; margin-bottom: 4px; }
         .page-heading { font-size: 30px; font-weight: 800; color: #0f172a; margin-bottom: 26px; }
         .section-label {
@@ -63,60 +63,60 @@
 
         .cc-actions { display: flex; gap: 10px; align-items: center; }
         .btn-cal {
-            flex: 1; height: 36px; border-radius: 8px; border: 1.5px solid #bfdbfe;
+            flex: 1; height: 40px; border-radius: 8px; border: 1.5px solid #bfdbfe;
             background: #eff6ff; color: #2563eb; font-size: 15px; font-weight: 700;
             cursor: pointer; transition: all 0.15s ease; display: flex; align-items: center; justify-content: center; gap: 6px;
         }
         .btn-cal:hover { background: #2563eb; color: #ffffff; border-color: #2563eb; }
 
         .btn-sigma {
-            flex: 1; height: 36px; border-radius: 8px; border: 1.5px solid #fca5a5;
-            background: #ffffff; color: #ef4444; font-size: 17px; font-weight: 700;
+            flex: 1; height: 40px; border-radius: 8px; border: 1.5px solid #fca5a5;
+            background: #ffffff; color: #ef4444; font-size: 18px; font-weight: 700;
             cursor: pointer; transition: all 0.15s ease; display: flex; align-items: center; justify-content: center;
         }
         .btn-sigma:hover { background: #ef4444; color: #ffffff; border-color: #ef4444; }
 
         .journal-header-bar {
             display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;
-            gap: 14px; margin-bottom: 20px; background: #ffffff; padding: 16px 20px;
+            gap: 12px; margin-bottom: 18px; background: #ffffff; padding: 14px 16px;
             border-radius: 14px; border: 1px solid #e2e8f0;
         }
         .btn-back {
             background: #f1f5f9; color: #1e293b; border: 1px solid #cbd5e1;
-            padding: 9px 16px; border-radius: 9px; font-weight: 700; font-size: 13.5px; cursor: pointer;
+            padding: 10px 16px; border-radius: 9px; font-weight: 700; font-size: 14px; cursor: pointer; min-height: 42px;
         }
         .btn-back:hover { background: #e2e8f0; }
-        .j-controls { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+        .j-controls { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
         .j-controls select, .j-controls input {
             padding: 9px 12px; border: 1px solid #cbd5e1; border-radius: 8px;
-            font-size: 14px; font-weight: 600; color: #0f172a; background: #fff;
+            font-size: 16px; font-weight: 600; color: #0f172a; background: #fff; min-height: 42px;
         }
 
-        .journal-wrap { overflow-x: auto; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; box-shadow: 0 2px 10px rgba(15,23,42,0.03); }
+        .journal-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; box-shadow: 0 2px 10px rgba(15,23,42,0.03); }
         .journal-table { width: 100%; border-collapse: collapse; margin: 0; background: #ffffff; }
         .journal-table thead th { background: #f8fafc; color: #475569; font-weight: 700; font-size: 12.5px; padding: 11px 8px; border-bottom: 1.5px solid #e2e8f0; text-align: center; white-space: nowrap; }
         .journal-table thead th small { color: #94a3b8; font-weight: 500; font-size: 11px; }
         .journal-table tbody tr { background: #ffffff; transition: background 0.15s; }
         .journal-table tbody tr:hover { background: #f8fafc; }
-        .journal-table tbody td { padding: 11px 8px; border-bottom: 1px solid #f1f5f9; text-align: center; vertical-align: middle; }
+        .journal-table tbody td { padding: 10px 8px; border-bottom: 1px solid #f1f5f9; text-align: center; vertical-align: middle; }
         .journal-table tbody tr:last-child td { border-bottom: none; }
 
         .journal-table th.col-num, .journal-table td.col-num {
-            position: sticky; left: 0; z-index: 2; width: 44px; min-width: 44px;
-            background: #ffffff; color: #334155; font-weight: 600; font-size: 14px; text-align: center;
+            position: sticky; left: 0; z-index: 2; width: 40px; min-width: 40px;
+            background: #ffffff; color: #334155; font-weight: 600; font-size: 13.5px; text-align: center;
         }
         .journal-table thead th.col-num { background: #f8fafc; }
         .journal-table th.col-name, .journal-table td.col-name {
-            position: sticky; left: 44px; z-index: 2; min-width: 185px;
+            position: sticky; left: 40px; z-index: 2; min-width: 175px;
             background: #ffffff; color: #0f172a; font-weight: 700; font-size: 14px; text-align: left;
-            padding-left: 8px; padding-right: 16px; border-right: 1.5px solid #e2e8f0;
+            padding-left: 8px; padding-right: 14px; border-right: 1.5px solid #e2e8f0;
         }
         .journal-table thead th.col-name { background: #f8fafc; }
         .journal-table tbody tr:hover td.col-num, .journal-table tbody tr:hover td.col-name { background: #f8fafc; }
 
         .cell-inp {
-            width: 42px; height: 34px; text-align: center; font-size: 14.5px; font-weight: 700;
-            color: #0f172a; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 7px;
+            width: 44px; height: 38px; text-align: center; font-size: 16px; font-weight: 700;
+            color: #0f172a; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px;
             padding: 0; outline: none; transition: all 0.15s ease;
         }
         .cell-inp:focus { border: 1.5px solid #3b82f6; box-shadow: 0 0 0 3px rgba(59,130,246,0.16); }
@@ -124,30 +124,60 @@
         .cell-inp.graded { background: #eff6ff; color: #1d4ed8; border-color: #93c5fd; }
         .cell-inp.dirty { border-color: #f59e0b; box-shadow: 0 0 0 2.5px rgba(245,158,11,0.22); }
 
-        .save-bar { display: flex; justify-content: space-between; align-items: center; margin-top: 20px; padding-top: 16px; border-top: 1px solid #e2e8f0; flex-wrap: wrap; gap: 12px; }
-        .btn-save { background: #10b981; color: #fff; border: none; padding: 11px 22px; border-radius: 10px; font-size: 14.5px; font-weight: 700; cursor: pointer; }
-        .btn-sem { background: #ef4444; color: #fff; border: none; padding: 11px 22px; border-radius: 10px; font-size: 14.5px; font-weight: 700; cursor: pointer; }
+        .save-bar { display: flex; justify-content: space-between; align-items: center; margin-top: 18px; padding-top: 16px; border-top: 1px solid #e2e8f0; flex-wrap: wrap; gap: 12px; }
+        .btn-save { background: #10b981; color: #fff; border: none; padding: 12px 22px; border-radius: 10px; font-size: 14.5px; font-weight: 700; cursor: pointer; min-height: 44px; }
+        .btn-sem { background: #ef4444; color: #fff; border: none; padding: 12px 22px; border-radius: 10px; font-size: 14.5px; font-weight: 700; cursor: pointer; min-height: 44px; }
         .alert-msg { background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; padding: 24px; border-radius: 12px; text-align: center; font-weight: 700; }
 
-        .modal-bg { display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.6); backdrop-filter: blur(3px); z-index: 999; align-items: center; justify-content: center; padding: 20px; }
-        .modal-box { background: #fff; width: 100%; max-width: 850px; max-height: 88vh; overflow-y: auto; border-radius: 16px; padding: 26px; box-shadow: 0 25px 50px rgba(0,0,0,0.3); border-top: 5px solid #ef4444; }
-        .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; border-bottom: 1px solid #e2e8f0; padding-bottom: 12px; }
-        .close-btn { background: #fee2e2; color: #b91c1c; border: none; width: 34px; height: 34px; border-radius: 8px; font-weight: 800; font-size: 16px; cursor: pointer; }
-        .modal-table { width: 100%; border-collapse: collapse; margin-top: 10px; }
-        .modal-table th { background: #f8fafc; color: #334155; padding: 11px; text-align: left; border-bottom: 1.5px solid #e2e8f0; font-size: 13.5px; }
-        .modal-table td { padding: 11px; border-bottom: 1px solid #f1f5f9; font-size: 14px; }
+        .modal-bg { display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.6); backdrop-filter: blur(3px); z-index: 999; align-items: center; justify-content: center; padding: 12px; }
+        .modal-box { background: #fff; width: 100%; max-width: 850px; max-height: 90vh; overflow-y: auto; border-radius: 16px; padding: 22px; box-shadow: 0 25px 50px rgba(0,0,0,0.3); border-top: 5px solid #ef4444; }
+        .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; border-bottom: 1px solid #e2e8f0; padding-bottom: 12px; gap: 10px; }
+        .close-btn { background: #fee2e2; color: #b91c1c; border: none; width: 34px; height: 34px; min-width: 34px; border-radius: 8px; font-weight: 800; font-size: 16px; cursor: pointer; }
+        .modal-table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+        .modal-table { width: 100%; border-collapse: collapse; margin-top: 6px; }
+        .modal-table th { background: #f8fafc; color: #334155; padding: 10px; text-align: left; border-bottom: 1.5px solid #e2e8f0; font-size: 13px; white-space: nowrap; }
+        .modal-table td { padding: 10px; border-bottom: 1px solid #f1f5f9; font-size: 13.5px; }
         .grade-badge { display: inline-block; padding: 4px 11px; border-radius: 8px; font-weight: 800; background: #fef08a; color: #854d0e; border: 1px solid #f59e0b; }
-        .btn-row-save { background: #10b981; color: #fff; border: none; padding: 7px 14px; border-radius: 8px; font-size: 13px; font-weight: 700; cursor: pointer; }
+        .btn-row-save { background: #10b981; color: #fff; border: none; padding: 8px 14px; border-radius: 8px; font-size: 13px; font-weight: 700; cursor: pointer; white-space: nowrap; }
         .btn-row-save.saved { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
 
+        /* iPad (Tablet) */
+        @media (max-width: 1024px) {
+            .sidebar { width: 205px; min-width: 205px; padding: 20px 12px; }
+            .main-content { padding: 24px 22px; }
+            .classes-grid { grid-template-columns: repeat(auto-fill, minmax(185px, 1fr)); gap: 14px; }
+        }
+
+        /* Հեռախոս (Mobile) */
         @media (max-width: 768px) {
             body { flex-direction: column; }
-            .sidebar { width: 100%; height: auto; position: static; flex-direction: row; align-items: center; padding: 14px 18px; }
-            .sb-title { border: none; padding: 0; font-size: 14px; }
+            .sidebar { width: 100%; height: auto; position: static; flex-direction: row; align-items: center; justify-content: space-between; padding: 12px 14px; gap: 8px; }
+            .sb-title { border: none; padding: 0; font-size: 13px; line-height: 1.25; }
+            .sb-title br { display: none; }
             .sb-nav { margin: 0; }
-            .sb-footer { border: none; padding: 0; }
+            .sb-link { padding: 8px 11px; font-size: 13px; }
+            .sb-footer { border: none; padding: 0; display: flex; align-items: center; }
             .sb-user { display: none; }
-            .main-content { padding: 20px 16px; }
+            .btn-logout { padding: 8px 12px; font-size: 12.5px; white-space: nowrap; }
+
+            .main-content { padding: 18px 14px; }
+            .page-heading { font-size: 23px; margin-bottom: 18px; }
+            .classes-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+            .class-card { padding: 14px; }
+            .cc-name { font-size: 22px; }
+            .cc-lang { font-size: 10px; padding: 4px 6px; }
+
+            .journal-header-bar { flex-direction: column; align-items: stretch; }
+            .j-controls { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+            .j-controls input[type="month"] { grid-column: 1 / -1; }
+
+            /* Հեռախոսի փոքր էկրանին աշակերտի անունը ավելի կոմպակտ լինի */
+            .journal-table th.col-num, .journal-table td.col-num { width: 32px; min-width: 32px; font-size: 12.5px; padding: 8px 4px; }
+            .journal-table th.col-name, .journal-table td.col-name { left: 32px; min-width: 132px; max-width: 145px; font-size: 13px; padding: 8px 8px; line-height: 1.25; }
+
+            .save-bar { flex-direction: column; align-items: stretch; }
+            .save-bar > div { width: 100%; display: flex; flex-direction: column; }
+            .save-bar button { width: 100%; }
         }
     </style>
 </head>
@@ -162,7 +192,7 @@
     </div>
     <div class="sb-footer">
         <div class="sb-user" id="tTitle">Ուսուցիչ</div>
-        <button class="btn-logout" onclick="logout()">Ելք համակարգից</button>
+        <button class="btn-logout" onclick="logout()">Ելք</button>
     </div>
 </aside>
 
@@ -194,14 +224,14 @@
     <div class="modal-box">
         <div class="modal-head">
             <div>
-                <h3 id="modalTitle" style="margin:0;color:#0f172a;">Կիսամյակի Ամփոփում</h3>
-                <p id="modalSubTitle" style="margin:4px 0 0;font-size:13.5px;color:#64748b;"></p>
+                <h3 id="modalTitle" style="margin:0;color:#0f172a;font-size:17px;">Կիսամյակի Ամփոփում</h3>
+                <p id="modalSubTitle" style="margin:4px 0 0;font-size:13px;color:#64748b;"></p>
             </div>
             <button class="close-btn" onclick="closeSemModal()">✕</button>
         </div>
-        <div id="modalBody"></div>
-        <div style="display:flex;justify-content:flex-end;margin-top:20px;padding-top:14px;border-top:1px solid #e2e8f0;">
-            <button onclick="closeSemModal()" style="background:#e2e8f0;color:#334155;border:none;padding:10px 20px;border-radius:9px;font-weight:700;cursor:pointer;">Փակել պատուհանը</button>
+        <div id="modalBody" class="modal-table-wrap"></div>
+        <div style="display:flex;justify-content:flex-end;margin-top:18px;padding-top:14px;border-top:1px solid #e2e8f0;">
+            <button onclick="closeSemModal()" style="background:#e2e8f0;color:#334155;border:none;padding:10px 20px;border-radius:9px;font-weight:700;cursor:pointer;min-height:42px;">Փակել պատուհանը</button>
         </div>
     </div>
 </div>
@@ -399,10 +429,10 @@ function openSemForClass(cls, sub) {
             ? `<button id="btnSemSt_${st.id}" class="btn-row-save ${alreadySaved ? 'saved' : ''}" onclick="saveSingleStudentSem('${st.id}')">${alreadySaved ? 'Պահպանված է ✓' : 'Պահպանել'}</button>`
             : `<span style="color:#94a3b8;font-size:12.5px;">Գնահատական չկա</span>`;
 
-        return `<tr><td style="text-align:center;font-weight:700;">${idx + 1}</td><td><strong>${st.name}</strong></td><td>${gradesStr}</td><td><strong>${avg}</strong></td><td style="text-align:center;">${badge}</td><td style="text-align:center;">${actionBtn}</td></tr>`;
+        return `<tr><td style="text-align:center;font-weight:700;">${idx + 1}</td><td style="white-space:nowrap;"><strong>${st.name}</strong></td><td>${gradesStr}</td><td><strong>${avg}</strong></td><td style="text-align:center;">${badge}</td><td style="text-align:center;">${actionBtn}</td></tr>`;
     }).join('');
 
-    document.getElementById('modalBody').innerHTML = `<table class="modal-table"><thead><tr><th style="width:45px;text-align:center;">№</th><th>Աշակերտ</th><th>Ընթացիկ գնահատականներ</th><th>Միջին բալ</th><th style="text-align:center;">Կիսամյակային</th><th style="text-align:center;">Գործողություն</th></tr></thead><tbody>${rowsHTML}</tbody></table>`;
+    document.getElementById('modalBody').innerHTML = `<table class="modal-table"><thead><tr><th style="width:40px;text-align:center;">№</th><th>Աշակերտ</th><th>Ընթացիկ գնահատականներ</th><th>Միջին բալ</th><th style="text-align:center;">Կիսամյակային</th><th style="text-align:center;">Գործողություն</th></tr></thead><tbody>${rowsHTML}</tbody></table>`;
     document.getElementById('semModal').style.display = 'flex';
 }
 
