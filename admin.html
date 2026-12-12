@@ -23,12 +23,10 @@
         .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; border-bottom: 1px solid #e2e8f0; padding-bottom: 10px; }
         .close-btn { background: #fee2e2; color: #b91c1c; border: none; width: 34px; height: 34px; border-radius: 8px; font-weight: 800; cursor: pointer; }
 
-        /* iPad (Tablet) */
         @media (max-width: 1024px) {
             .grid-3 { grid-template-columns: repeat(2, 1fr); }
         }
 
-        /* Հեռախոս (Mobile) */
         @media (max-width: 768px) {
             .grid-2, .grid-3 { grid-template-columns: 1fr; gap: 14px; }
             .card { padding: 16px 14px; }
@@ -148,7 +146,7 @@
 </div>
 
 <script>
-const URL = "https://script.google.com/macros/s/AKfycbzYeQPdLb1KWoFD7zB5MIs7V3E09A0reZ5cU-QiCLaiFd3bfchcIk_-aYnr2FNxcwQI/exec";
+const URL = "https://script.google.com/macros/s/AKfycbzmJIwVmqGqx7Hc8O5UDU99lTCeyIfx9YqUnBLx4LDXzydZ90FucE-lATmIZsctbjoI/exec";
 const me = JSON.parse(localStorage.getItem('current_user'));
 if (!me || me.role !== 'admin') window.location.href = 'index.html';
 function logout() { localStorage.removeItem('current_user'); window.location.href = 'index.html'; }

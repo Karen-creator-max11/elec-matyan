@@ -94,12 +94,29 @@
 
         .journal-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; box-shadow: 0 2px 10px rgba(15,23,42,0.03); }
         .journal-table { width: 100%; border-collapse: collapse; margin: 0; background: #ffffff; }
-        .journal-table thead th { background: #f8fafc; color: #475569; font-weight: 700; font-size: 12.5px; padding: 11px 8px; border-bottom: 1.5px solid #e2e8f0; text-align: center; white-space: nowrap; }
+        .journal-table thead th { background: #f8fafc; color: #475569; font-weight: 700; font-size: 12.5px; padding: 10px 6px; border-bottom: 1.5px solid #e2e8f0; text-align: center; white-space: nowrap; }
         .journal-table thead th small { color: #94a3b8; font-weight: 500; font-size: 11px; }
         .journal-table tbody tr { background: #ffffff; transition: background 0.15s; }
         .journal-table tbody tr:hover { background: #f8fafc; }
-        .journal-table tbody td { padding: 10px 8px; border-bottom: 1px solid #f1f5f9; text-align: center; vertical-align: middle; }
+        .journal-table tbody td { padding: 10px 6px; border-bottom: 1px solid #f1f5f9; text-align: center; vertical-align: middle; }
         .journal-table tbody tr:last-child td { border-bottom: none; }
+
+        .btn-ltype {
+            display: inline-block; margin-top: 5px; padding: 3px 7px; font-size: 10.5px; font-weight: 800;
+            border-radius: 6px; border: 1px solid #cbd5e1; background: #ffffff; color: #64748b;
+            cursor: pointer; transition: 0.15s; line-height: 1.2;
+        }
+        .btn-ltype:hover { border-color: #3b82f6; color: #2563eb; }
+        .btn-ltype.tma { background: #16a34a; color: #ffffff; border-color: #15803d; }
+        .btn-ltype.kaga { background: #dc2626; color: #ffffff; border-color: #b91c1c; }
+
+        th.col-tma { background: #dcfce7 !important; color: #166534 !important; border-bottom-color: #86efac !important; }
+        td.col-tma { background: #f0fdf4 !important; }
+        td.col-tma .cell-inp { border-color: #86efac; }
+
+        th.col-kaga { background: #fee2e2 !important; color: #991b1b !important; border-bottom-color: #fca5a5 !important; }
+        td.col-kaga { background: #fef2f2 !important; }
+        td.col-kaga .cell-inp { border-color: #fca5a5; }
 
         .journal-table th.col-num, .journal-table td.col-num {
             position: sticky; left: 0; z-index: 2; width: 40px; min-width: 40px;
@@ -107,7 +124,7 @@
         }
         .journal-table thead th.col-num { background: #f8fafc; }
         .journal-table th.col-name, .journal-table td.col-name {
-            position: sticky; left: 40px; z-index: 2; min-width: 175px;
+            position: sticky; left: 40px; z-index: 2; min-width: 185px;
             background: #ffffff; color: #0f172a; font-weight: 700; font-size: 14px; text-align: left;
             padding-left: 8px; padding-right: 14px; border-right: 1.5px solid #e2e8f0;
         }
@@ -141,14 +158,22 @@
         .btn-row-save { background: #10b981; color: #fff; border: none; padding: 8px 14px; border-radius: 8px; font-size: 13px; font-weight: 700; cursor: pointer; white-space: nowrap; }
         .btn-row-save.saved { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
 
-        /* iPad (Tablet) */
+        .lt-option {
+            width: 100%; padding: 14px 16px; border-radius: 12px; border: 1.5px solid #e2e8f0;
+            background: #fff; text-align: left; cursor: pointer; display: flex; align-items: center;
+            justify-content: space-between; margin-bottom: 10px; transition: 0.15s;
+        }
+        .lt-option:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(0,0,0,0.06); }
+        .lt-option.opt-tma { border-color: #86efac; background: #f0fdf4; }
+        .lt-option.opt-kaga { border-color: #fca5a5; background: #fef2f2; }
+        .lt-option.opt-none { border-color: #cbd5e1; background: #f8fafc; }
+
         @media (max-width: 1024px) {
             .sidebar { width: 205px; min-width: 205px; padding: 20px 12px; }
             .main-content { padding: 24px 22px; }
             .classes-grid { grid-template-columns: repeat(auto-fill, minmax(185px, 1fr)); gap: 14px; }
         }
 
-        /* Հեռախոս (Mobile) */
         @media (max-width: 768px) {
             body { flex-direction: column; }
             .sidebar { width: 100%; height: auto; position: static; flex-direction: row; align-items: center; justify-content: space-between; padding: 12px 14px; gap: 8px; }
@@ -171,9 +196,8 @@
             .j-controls { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
             .j-controls input[type="month"] { grid-column: 1 / -1; }
 
-            /* Հեռախոսի փոքր էկրանին աշակերտի անունը ավելի կոմպակտ լինի */
             .journal-table th.col-num, .journal-table td.col-num { width: 32px; min-width: 32px; font-size: 12.5px; padding: 8px 4px; }
-            .journal-table th.col-name, .journal-table td.col-name { left: 32px; min-width: 132px; max-width: 145px; font-size: 13px; padding: 8px 8px; line-height: 1.25; }
+            .journal-table th.col-name, .journal-table td.col-name { left: 32px; min-width: 135px; max-width: 150px; font-size: 13px; padding: 8px 8px; line-height: 1.25; }
 
             .save-bar { flex-direction: column; align-items: stretch; }
             .save-bar > div { width: 100%; display: flex; flex-direction: column; }
@@ -220,6 +244,42 @@
     </div>
 </main>
 
+<div id="ltModal" class="modal-bg" onclick="if(event.target===this) closeLtModal()">
+    <div class="modal-box" style="max-width:440px; border-top-color:#2563eb;">
+        <div class="modal-head">
+            <div>
+                <h3 style="margin:0;color:#0f172a;font-size:17px;">Ընտրել դասի տեսակը</h3>
+                <p id="ltModalSub" style="margin:4px 0 0;font-size:13px;color:#64748b;"></p>
+            </div>
+            <button class="close-btn" onclick="closeLtModal()">✕</button>
+        </div>
+        <div>
+            <button class="lt-option opt-tma" onclick="selectLessonType('ԹԳԱ')">
+                <div>
+                    <div style="font-weight:800;color:#166534;font-size:14.5px;">Թեմատիկ գրավոր աշխատանք</div>
+                    <div style="font-size:12px;color:#15803d;margin-top:2px;">Սյունը կներկվի կանաչ գույնով</div>
+                </div>
+                <span style="background:#16a34a;color:#fff;padding:4px 10px;border-radius:7px;font-weight:800;font-size:13px;">ԹԳԱ</span>
+            </button>
+
+            <button class="lt-option opt-kaga" onclick="selectLessonType('ԿԱԳԱ')">
+                <div>
+                    <div style="font-weight:800;color:#991b1b;font-size:14.5px;">Կիսամյակային ամփոփիչ գրավոր աշխատանք</div>
+                    <div style="font-size:12px;color:#b91c1c;margin-top:2px;">Սյունը կներկվի կարմիր գույնով</div>
+                </div>
+                <span style="background:#dc2626;color:#fff;padding:4px 10px;border-radius:7px;font-weight:800;font-size:13px;">ԿԱԳԱ</span>
+            </button>
+
+            <button class="lt-option opt-none" onclick="selectLessonType('')">
+                <div>
+                    <div style="font-weight:700;color:#334155;font-size:14px;">Սովորական դաս (Մաքրել նշումը)</div>
+                    <div style="font-size:12px;color:#64748b;margin-top:2px;">Վերադարձնել սպիտակ սյան տեսքին</div>
+                </div>
+            </button>
+        </div>
+    </div>
+</div>
+
 <div id="semModal" class="modal-bg" onclick="if(event.target===this) closeSemModal()">
     <div class="modal-box">
         <div class="modal-head">
@@ -237,26 +297,29 @@
 </div>
 
 <script>
-const URL = "https://script.google.com/macros/s/AKfycbzYeQPdLb1KWoFD7zB5MIs7V3E09A0reZ5cU-QiCLaiFd3bfchcIk_-aYnr2FNxcwQI/exec";
+const URL = "https://script.google.com/macros/s/AKfycbzmJIwVmqGqx7Hc8O5UDU99lTCeyIfx9YqUnBLx4LDXzydZ90FucE-lATmIZsctbjoI/exec";
 const me = JSON.parse(localStorage.getItem('current_user'));
 if (!me || me.role !== 'teacher') window.location.href = 'index.html';
 document.getElementById('tTitle').innerText = `Ուսուցիչ՝ ${me.name}`;
 document.getElementById('selMonth').value = new Date().toISOString().slice(0, 7);
 function logout() { localStorage.removeItem('current_user'); window.location.href = 'index.html'; }
 
-let db = { users: [], schedules: [], grades: [], semesterOpen: false, semesterGrades: [] };
-let pendingChanges = {}, semItemsMap = {}, myClasses = [], mySubs = [];
+let db = { users: [], schedules: [], grades: [], lessonTypes: [], semesterOpen: false, semesterGrades: [] };
+let pendingChanges = {}, semItemsMap = {}, myClasses = [], mySubs = [], activeLtTarget = null;
+
+function formatLastFirst(fullName) {
+    const parts = fullName.trim().split(/\s+/);
+    if (parts.length <= 1) return fullName.trim();
+    const last = parts[parts.length - 1];
+    const first = parts.slice(0, parts.length - 1).join(' ');
+    return `${last} ${first}`;
+}
 
 function getSortedStudents(cls) {
     return db.users
         .filter(u => u.role === 'student' && u.extra === cls)
-        .sort((a, b) => {
-            const partsA = a.name.trim().split(/\s+/);
-            const partsB = b.name.trim().split(/\s+/);
-            const lastA = partsA.length > 1 ? partsA[partsA.length - 1] : partsA[0];
-            const lastB = partsB.length > 1 ? partsB[partsB.length - 1] : partsB[0];
-            return lastA.localeCompare(lastB) || a.name.localeCompare(b.name);
-        });
+        .map(u => ({ ...u, displayName: formatLastFirst(u.name) }))
+        .sort((a, b) => a.displayName.localeCompare(b.displayName));
 }
 
 async function initTeacher() {
@@ -328,6 +391,11 @@ function openClassJournal(cls, sub) {
     renderJournal();
 }
 
+function getLessonType(date, lesson, className, subject) {
+    const found = (db.lessonTypes || []).find(x => x.date === date && x.lesson === lesson && x.className === className && x.subject === subject);
+    return found ? found.type : "";
+}
+
 function renderJournal() {
     pendingChanges = {};
     const cls = document.getElementById('selClass').value;
@@ -350,17 +418,28 @@ function renderJournal() {
         return;
     }
 
-    let head = `<tr><th class="col-num">№</th><th class="col-name">Աշակերտ (${cls})</th>` +
-        lessons.map(l => `<th>${l.date.slice(5)}<br><small>${l.lesson.split(' ')[0]}</small></th>`).join('') + `</tr>`;
+    let head = `<tr><th class="col-num">№</th><th class="col-name">Ազգանուն Անուն (${cls})</th>` +
+        lessons.map(l => {
+            const lt = getLessonType(l.date, l.lesson, cls, sub);
+            const thClass = lt === 'ԹԳԱ' ? 'col-tma' : (lt === 'ԿԱԳԱ' ? 'col-kaga' : '');
+            const btnClass = lt === 'ԹԳԱ' ? 'tma' : (lt === 'ԿԱԳԱ' ? 'kaga' : '');
+            const btnLabel = lt || 'Դասի տեսակ';
+            return `<th class="${thClass}">
+                ${l.date.slice(5)}<br><small>${l.lesson.split(' ')[0]}</small><br>
+                <button type="button" class="btn-ltype ${btnClass}" onclick="openLtModal('${l.date}', '${l.lesson}', '${cls}', '${sub}')">${btnLabel}</button>
+            </th>`;
+        }).join('') + `</tr>`;
 
     let body = students.map((st, idx) => {
         let cells = lessons.map(l => {
+            const lt = getLessonType(l.date, l.lesson, cls, sub);
+            const tdClass = lt === 'ԹԳԱ' ? 'col-tma' : (lt === 'ԿԱԳԱ' ? 'col-kaga' : '');
             const found = db.grades.find(g => g.date === l.date && g.lesson === l.lesson && g.className === cls && g.subject === sub && String(g.studentId) === String(st.id));
             const val = found ? found.value : "";
             const clsStyle = val === 'բ' ? 'absent' : (val ? 'graded' : '');
-            return `<td><input type="text" maxlength="2" class="cell-inp ${clsStyle}" value="${val}" oninput="onCellInput(this, '${l.date}', '${l.lesson}', '${cls}', '${sub}', '${st.id}', '${st.name}')"></td>`;
+            return `<td class="${tdClass}"><input type="text" maxlength="2" class="cell-inp ${clsStyle}" value="${val}" oninput="onCellInput(this, '${l.date}', '${l.lesson}', '${cls}', '${sub}', '${st.id}', '${st.name}')"></td>`;
         }).join('');
-        return `<tr><td class="col-num">${idx + 1}</td><td class="col-name">${st.name}</td>${cells}</tr>`;
+        return `<tr><td class="col-num">${idx + 1}</td><td class="col-name">${st.displayName}</td>${cells}</tr>`;
     }).join('');
 
     const semBtnHTML = db.semesterOpen
@@ -376,6 +455,33 @@ function renderJournal() {
                 ${semBtnHTML}
             </div>
         </div>`;
+}
+
+function openLtModal(date, lesson, className, subject) {
+    activeLtTarget = { date, lesson, className, subject };
+    document.getElementById('ltModalSub').innerText = `${className} • ${subject} • ${date} (${lesson})`;
+    document.getElementById('ltModal').style.display = 'flex';
+}
+
+function closeLtModal() {
+    document.getElementById('ltModal').style.display = 'none';
+}
+
+async function selectLessonType(type) {
+    if (!activeLtTarget) return;
+    const { date, lesson, className, subject } = activeLtTarget;
+    closeLtModal();
+
+    db.lessonTypes = (db.lessonTypes || []).filter(x => !(x.date === date && x.lesson === lesson && x.className === className && x.subject === subject));
+    if (type) {
+        db.lessonTypes.push({ date, lesson, className, subject, type, teacher: me.name });
+    }
+    renderJournal();
+
+    await fetch(URL, {
+        method: "POST", mode: "no-cors", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "saveLessonType", date, lesson, className, subject, type, teacher: me.name })
+    });
 }
 
 function onCellInput(el, date, lesson, className, subject, studentId, studentName) {
@@ -429,10 +535,10 @@ function openSemForClass(cls, sub) {
             ? `<button id="btnSemSt_${st.id}" class="btn-row-save ${alreadySaved ? 'saved' : ''}" onclick="saveSingleStudentSem('${st.id}')">${alreadySaved ? 'Պահպանված է ✓' : 'Պահպանել'}</button>`
             : `<span style="color:#94a3b8;font-size:12.5px;">Գնահատական չկա</span>`;
 
-        return `<tr><td style="text-align:center;font-weight:700;">${idx + 1}</td><td style="white-space:nowrap;"><strong>${st.name}</strong></td><td>${gradesStr}</td><td><strong>${avg}</strong></td><td style="text-align:center;">${badge}</td><td style="text-align:center;">${actionBtn}</td></tr>`;
+        return `<tr><td style="text-align:center;font-weight:700;">${idx + 1}</td><td style="white-space:nowrap;"><strong>${st.displayName}</strong></td><td>${gradesStr}</td><td><strong>${avg}</strong></td><td style="text-align:center;">${badge}</td><td style="text-align:center;">${actionBtn}</td></tr>`;
     }).join('');
 
-    document.getElementById('modalBody').innerHTML = `<table class="modal-table"><thead><tr><th style="width:40px;text-align:center;">№</th><th>Աշակերտ</th><th>Ընթացիկ գնահատականներ</th><th>Միջին բալ</th><th style="text-align:center;">Կիսամյակային</th><th style="text-align:center;">Գործողություն</th></tr></thead><tbody>${rowsHTML}</tbody></table>`;
+    document.getElementById('modalBody').innerHTML = `<table class="modal-table"><thead><tr><th style="width:40px;text-align:center;">№</th><th>Ազգանուն Անուն</th><th>Ընթացիկ գնահատականներ</th><th>Միջին բալ</th><th style="text-align:center;">Կիսամյակային</th><th style="text-align:center;">Գործողություն</th></tr></thead><tbody>${rowsHTML}</tbody></table>`;
     document.getElementById('semModal').style.display = 'flex';
 }
 
