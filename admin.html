@@ -10,6 +10,7 @@
         .card { background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 14px; padding: 20px; margin-bottom: 22px; }
         .cb-list { display: flex; flex-wrap: wrap; gap: 8px; background: #fff; padding: 10px; border: 1.5px solid #cbd5e1; border-radius: 10px; }
         .cb-item { background: #dbeafe; color: #1e3a8a; font-weight: 600; padding: 6px 12px; border-radius: 8px; font-size: 14px; cursor: pointer; display: inline-flex; align-items: center; }
+        .cb-item.sub-item { background: #fef3c7; color: #92400e; }
         .cb-item input { width: 17px; height: 17px; min-height: auto; margin-right: 6px; }
         .sem-banner { display: flex; justify-content: space-between; align-items: center; background: linear-gradient(135deg,#fefce8,#fef08a); border: 2px solid #f59e0b; padding: 18px 22px; border-radius: 14px; margin-bottom: 22px; flex-wrap: wrap; gap: 14px; }
         .sem-btns { display: flex; gap: 10px; flex-wrap: wrap; }
@@ -69,8 +70,8 @@
             <h3>2. Գրանցել Ուսուցիչ</h3>
             <form onsubmit="addTeacher(event)">
                 <div class="form-group"><label>Անուն Ազգանուն</label><input id="tName" required></div>
-                <div class="form-group"><label>Առարկա</label><select id="tSub" required></select></div>
-                <div class="form-group"><label>Դասարաններ</label><div id="tClasses" class="cb-list"></div></div>
+                <div class="form-group"><label>Առարկաներ (կարող եք ընտրել մի քանիսը)</label><div id="tSubs" class="cb-list"></div></div>
+                <div class="form-group"><label>Դասարաններ (կարող եք ընտրել մի քանիսը)</label><div id="tClasses" class="cb-list"></div></div>
                 <div class="form-group"><label>Login</label><input id="tUser" required></div>
                 <div class="form-group"><label>Password</label><input id="tPass" required></div>
                 <button class="btn-primary">Գրանցել Ուսուցչին</button>
@@ -126,7 +127,7 @@
             <div class="form-group"><label>Անուն Ազգանուն</label><input id="editName" required></div>
 
             <div id="editTeacherFields" style="display:none;">
-                <div class="form-group"><label>Դասավանդվող Առարկա</label><select id="editTSub"></select></div>
+                <div class="form-group"><label>Դասավանդվող Առարկաներ</label><div id="editTSubs" class="cb-list"></div></div>
                 <div class="form-group"><label>Դասավանդվող Դասարաններ</label><div id="editTClasses" class="cb-list"></div></div>
             </div>
 
@@ -170,10 +171,17 @@ async function init() {
     const clsOpts = '<option value="">-- Ընտրեք --</option>' + allData.classes.map(c => `<option value="${c}">${c}</option>`).join('');
     const teachers = allData.users.filter(u => u.role === 'teacher');
 
-    document.getElementById('tSub').innerHTML = subOpts; document.getElementById('schSub').innerHTML = subOpts;
-    document.getElementById('sClass').innerHTML = clsOpts; document.getElementById('schClass').innerHTML = clsOpts;
+    document.getElementById('schSub').innerHTML = subOpts;
+    document.getElementById('sClass').innerHTML = clsOpts;
+    document.getElementById('schClass').innerHTML = clsOpts;
     document.getElementById('schTeacher').innerHTML = '<option value="">-- Ընտրեք --</option>' + teachers.map(t => `<option value="${t.name}">${t.name}</option>`).join('');
-    document.getElementById('tClasses').innerHTML = allData.classes.length ? allData.classes.map(c => `<label class="cb-item"><input type="checkbox" name="tc" value="${c}">${c}</label>`).join('') : 'Նախ ավելացրեք դասարան';
+
+    document.getElementById('tSubs').innerHTML = allData.subjects.length
+        ? allData.subjects.map(s => `<label class="cb-item sub-item"><input type="checkbox" name="ts" value="${s}">${s}</label>`).join('')
+        : 'Նախ ավելացրեք առարկա';
+    document.getElementById('tClasses').innerHTML = allData.classes.length
+        ? allData.classes.map(c => `<label class="cb-item"><input type="checkbox" name="tc" value="${c}">${c}</label>`).join('')
+        : 'Նախ ավելացրեք դասարան';
 
     document.getElementById('schTable').innerHTML = allData.schedules.map(s => `<tr><td style="white-space:nowrap;"><strong>${s.date}</strong></td><td style="white-space:nowrap;">${s.lesson}</td><td>${s.teacher}</td><td>${s.className}</td><td>${s.subject}</td><td><button onclick="delItem('deleteSchedule','${s.id}')" style="background:#ef4444;color:#fff;border:none;padding:6px 11px;border-radius:6px;cursor:pointer;font-weight:bold;">X</button></td></tr>`).join('');
     document.getElementById('uTable').innerHTML = allData.users.map(u => {
@@ -199,14 +207,16 @@ function openEditUser(id) {
         document.getElementById('editTeacherFields').style.display = 'block';
         document.getElementById('editStudentFields').style.display = 'none';
 
-        let curSub = u.extra, curClasses = [];
+        let curSubs = [], curClasses = [];
         if (u.extra.includes('(')) {
             const parts = u.extra.split('(');
-            curSub = parts[0].trim();
-            curClasses = parts[1].replace(')', '').split(',').map(c => c.trim());
+            curSubs = parts[0].split(',').map(s => s.trim()).filter(Boolean);
+            curClasses = parts[1].replace(')', '').split(',').map(c => c.trim()).filter(Boolean);
+        } else {
+            curSubs = u.extra.split(',').map(s => s.trim()).filter(Boolean);
         }
 
-        document.getElementById('editTSub').innerHTML = allData.subjects.map(s => `<option value="${s}" ${s === curSub ? 'selected' : ''}>${s}</option>`).join('');
+        document.getElementById('editTSubs').innerHTML = allData.subjects.map(s => `<label class="cb-item sub-item"><input type="checkbox" name="edit_ts" value="${s}" ${curSubs.includes(s) ? 'checked' : ''}>${s}</label>`).join('');
         document.getElementById('editTClasses').innerHTML = allData.classes.map(c => `<label class="cb-item"><input type="checkbox" name="edit_tc" value="${c}" ${curClasses.includes(c) ? 'checked' : ''}>${c}</label>`).join('');
     } else {
         document.getElementById('editModalTitle').innerText = `Փոփոխել Աշակերտի տվյալները`;
@@ -230,10 +240,11 @@ async function submitEditUser(e) {
     let extra = "";
 
     if (role === 'teacher') {
-        const sub = document.getElementById('editTSub').value;
+        const subs = Array.from(document.querySelectorAll('input[name="edit_ts"]:checked')).map(s => s.value);
         const cls = Array.from(document.querySelectorAll('input[name="edit_tc"]:checked')).map(c => c.value);
+        if (!subs.length) return alert("Ընտրեք գոնե մեկ առարկա։");
         if (!cls.length) return alert("Ընտրեք գոնե մեկ դասարան։");
-        extra = `${sub} (${cls.join(', ')})`;
+        extra = `${subs.join(', ')} (${cls.join(', ')})`;
     } else {
         extra = document.getElementById('editSClass').value;
     }
@@ -253,7 +264,16 @@ async function setSemesterState(state) {
 }
 
 async function addMeta(e, action, inputId) { e.preventDefault(); const inp = document.getElementById(inputId); await post(action === 'addClass' ? { action, className: inp.value.trim() } : { action, subjectName: inp.value.trim() }); inp.value = ''; setTimeout(init, 1000); }
-async function addTeacher(e) { e.preventDefault(); const cls = Array.from(document.querySelectorAll('input[name="tc"]:checked')).map(c => c.value); if (!cls.length) return alert("Ընտրեք գոնե մեկ դասարան։"); await post({ action: "addUser", id: Math.floor(100 + Math.random()*900), name: document.getElementById('tName').value.trim(), role: "teacher", extra: `${document.getElementById('tSub').value} (${cls.join(', ')})`, username: document.getElementById('tUser').value.trim(), password: document.getElementById('tPass').value.trim() }); e.target.reset(); setTimeout(init, 1000); }
+async function addTeacher(e) {
+    e.preventDefault();
+    const subs = Array.from(document.querySelectorAll('input[name="ts"]:checked')).map(s => s.value);
+    const cls = Array.from(document.querySelectorAll('input[name="tc"]:checked')).map(c => c.value);
+    if (!subs.length) return alert("Ընտրեք գոնե մեկ առարկա։");
+    if (!cls.length) return alert("Ընտրեք գոնե մեկ դասարան։");
+    await post({ action: "addUser", id: Math.floor(100 + Math.random()*900), name: document.getElementById('tName').value.trim(), role: "teacher", extra: `${subs.join(', ')} (${cls.join(', ')})`, username: document.getElementById('tUser').value.trim(), password: document.getElementById('tPass').value.trim() });
+    e.target.reset();
+    setTimeout(init, 1000);
+}
 async function addStudent(e) { e.preventDefault(); await post({ action: "addUser", id: Math.floor(100 + Math.random()*900), name: document.getElementById('sName').value.trim(), role: "student", extra: document.getElementById('sClass').value, username: document.getElementById('sUser').value.trim(), password: document.getElementById('sPass').value.trim() }); e.target.reset(); setTimeout(init, 1000); }
 async function addSchedule(e) { e.preventDefault(); await post({ action: "addSchedule", id: Math.floor(1000 + Math.random()*9000), date: document.getElementById('schDate').value, lesson: document.getElementById('schLesson').value, teacher: document.getElementById('schTeacher').value, className: document.getElementById('schClass').value, subject: document.getElementById('schSub').value }); e.target.reset(); setTimeout(init, 1000); }
 async function delItem(action, id) { if (confirm("Ջնջե՞լ այս տողը Excel-ից։")) { await post({ action, id }); setTimeout(init, 1000); } }
