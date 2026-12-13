@@ -92,35 +92,6 @@
             font-size: 16px; font-weight: 600; color: #0f172a; background: #fff; min-height: 42px;
         }
 
-        .touch-pad {
-            display: none;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-            background: #ffffff;
-            border: 1.5px solid #cbd5e1;
-            border-radius: 12px;
-            padding: 8px 12px;
-            margin-bottom: 12px;
-            box-shadow: 0 2px 8px rgba(15,23,42,0.04);
-        }
-        .touch-pad-group { display: flex; align-items: center; gap: 6px; }
-        .tpad-btn {
-            width: 38px; height: 36px; border-radius: 8px; border: 1px solid #cbd5e1;
-            background: #f8fafc; color: #0f172a; font-weight: 800; font-size: 15px;
-            cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
-        }
-        .tpad-btn:active { background: #dbeafe; border-color: #2563eb; color: #1d4ed8; }
-        .tpad-b {
-            height: 36px; padding: 0 12px; border-radius: 8px; border: 1px solid #fca5a5;
-            background: #fef2f2; color: #dc2626; font-weight: 800; font-size: 14px; cursor: pointer;
-        }
-        .tpad-b:active { background: #dc2626; color: #ffffff; }
-        .tpad-clr {
-            height: 36px; padding: 0 10px; border-radius: 8px; border: 1px solid #cbd5e1;
-            background: #ffffff; color: #475569; font-weight: 700; font-size: 12px; cursor: pointer;
-        }
-
         .journal-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; box-shadow: 0 2px 10px rgba(15,23,42,0.03); }
         .journal-table { width: 100%; border-collapse: collapse; margin: 0; background: #ffffff; }
         .journal-table thead th { background: #f8fafc; color: #475569; font-weight: 700; font-size: 12.5px; padding: 10px 6px; border-bottom: 1.5px solid #e2e8f0; text-align: center; white-space: nowrap; }
@@ -201,7 +172,6 @@
             .sidebar { width: 205px; min-width: 205px; padding: 20px 12px; }
             .main-content { padding: 24px 22px; }
             .classes-grid { grid-template-columns: repeat(auto-fill, minmax(185px, 1fr)); gap: 14px; }
-            .touch-pad { display: flex; }
         }
 
         @media (max-width: 768px) {
@@ -226,7 +196,6 @@
             .j-controls { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
             .j-controls input[type="month"] { grid-column: 1 / -1; }
 
-            .touch-pad { display: flex; flex-wrap: wrap; }
             .journal-table th.col-num, .journal-table td.col-num { width: 32px; min-width: 32px; font-size: 12.5px; padding: 8px 4px; }
             .journal-table th.col-name, .journal-table td.col-name { left: 32px; min-width: 135px; max-width: 150px; font-size: 13px; padding: 8px 8px; line-height: 1.25; }
 
@@ -271,20 +240,6 @@
                 <input type="month" id="selMonth" onchange="renderJournal()">
             </div>
         </div>
-
-        <div id="touchPad" class="touch-pad">
-            <div class="touch-pad-group">
-                <button type="button" class="tpad-btn" onmousedown="event.preventDefault()" onclick="moveFocusedBy(-1, 0)" title="Վերև">↑</button>
-                <button type="button" class="tpad-btn" onmousedown="event.preventDefault()" onclick="moveFocusedBy(1, 0)" title="Ներքև">↓</button>
-                <button type="button" class="tpad-btn" onmousedown="event.preventDefault()" onclick="moveFocusedBy(0, -1)" title="Ձախ">←</button>
-                <button type="button" class="tpad-btn" onmousedown="event.preventDefault()" onclick="moveFocusedBy(0, 1)" title="Աջ">→</button>
-            </div>
-            <div class="touch-pad-group">
-                <button type="button" class="tpad-b" onmousedown="event.preventDefault()" onclick="applyQuickValue('բ')">բ</button>
-                <button type="button" class="tpad-clr" onmousedown="event.preventDefault()" onclick="applyQuickValue('')">Մաքրել</button>
-            </div>
-        </div>
-
         <div id="journalArea"></div>
     </div>
 </main>
@@ -349,11 +304,8 @@ document.getElementById('tTitle').innerText = `Ուսուցիչ՝ ${me.name}`;
 document.getElementById('selMonth').value = new Date().toISOString().slice(0, 7);
 function logout() { localStorage.removeItem('current_user'); window.location.href = 'index.html'; }
 
-const isTouchDevice = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
 let db = { users: [], schedules: [], grades: [], lessonTypes: [], semesterOpen: false, semesterGrades: [] };
 let pendingChanges = {}, semItemsMap = {}, myClasses = [], mySubs = [], activeLtTarget = null;
-let lastFocusedCell = null;
-let gridMap = new Map(), maxRow = 0, maxCol = 0;
 
 function formatLastFirst(fullName) {
     const parts = fullName.trim().split(/\s+/);
@@ -451,7 +403,6 @@ function getLessonType(date, lesson, className, subject) {
 
 function renderJournal() {
     pendingChanges = {};
-    lastFocusedCell = null;
     const cls = document.getElementById('selClass').value;
     const sub = document.getElementById('selSub').value;
     const month = document.getElementById('selMonth').value;
@@ -472,8 +423,6 @@ function renderJournal() {
         return;
     }
 
-    const inputModeAttr = isTouchDevice ? `inputmode="numeric" pattern="[0-9]*"` : `inputmode="text"`;
-
     let head = `<tr><th class="col-num">№</th><th class="col-name">Ազգանուն Անուն (${cls})</th>` +
         lessons.map(l => {
             const lt = getLessonType(l.date, l.lesson, cls, sub);
@@ -493,7 +442,7 @@ function renderJournal() {
             const found = db.grades.find(g => g.date === l.date && g.lesson === l.lesson && g.className === cls && g.subject === sub && String(g.studentId) === String(st.id));
             const val = found ? found.value : "";
             const clsStyle = val === 'բ' ? 'absent' : (val ? 'graded' : '');
-            return `<td class="${tdClass}"><input type="text" maxlength="2" ${inputModeAttr} data-r="${rIdx}" data-c="${cIdx}" data-date="${l.date}" data-lesson="${l.lesson}" data-cls="${cls}" data-sub="${sub}" data-sid="${st.id}" data-sname="${st.name}" class="cell-inp ${clsStyle}" value="${val}" oninput="onCellInput(this, '${l.date}', '${l.lesson}', '${cls}', '${sub}', '${st.id}', '${st.name}')"></td>`;
+            return `<td class="${tdClass}"><input type="text" maxlength="2" data-r="${rIdx}" data-c="${cIdx}" class="cell-inp ${clsStyle}" value="${val}" oninput="onCellInput(this, '${l.date}', '${l.lesson}', '${cls}', '${sub}', '${st.id}', '${st.name}')"></td>`;
         }).join('');
         return `<tr><td class="col-num">${rIdx + 1}</td><td class="col-name">${st.displayName}</td>${cells}</tr>`;
     }).join('');
@@ -517,12 +466,10 @@ function renderJournal() {
 
 function bindGridArrowNavigation() {
     const inputs = Array.from(document.querySelectorAll('.journal-table input.cell-inp'));
-    gridMap = new Map();
-    maxRow = 0;
-    maxCol = 0;
     if (!inputs.length) return;
 
-    lastFocusedCell = inputs[0];
+    const gridMap = new Map();
+    let maxRow = 0, maxCol = 0;
 
     inputs.forEach(inp => {
         const r = Number(inp.dataset.r);
@@ -532,7 +479,6 @@ function bindGridArrowNavigation() {
         if (c > maxCol) maxCol = c;
 
         inp.addEventListener('focus', () => {
-            lastFocusedCell = inp;
             setTimeout(() => {
                 if (document.activeElement === inp) inp.select();
             }, 0);
@@ -542,50 +488,26 @@ function bindGridArrowNavigation() {
             if (!['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.key)) return;
             e.preventDefault();
 
-            let dRow = 0, dCol = 0;
-            if (e.key === 'ArrowUp') dRow = -1;
-            else if (e.key === 'ArrowDown') dRow = 1;
-            else if (e.key === 'ArrowLeft') dCol = -1;
-            else if (e.key === 'ArrowRight') dCol = 1;
+            let nr = r, nc = c;
+            if (e.key === 'ArrowUp') nr = r - 1;
+            else if (e.key === 'ArrowDown') nr = r + 1;
+            else if (e.key === 'ArrowLeft') nc = c - 1;
+            else if (e.key === 'ArrowRight') nc = c + 1;
 
-            moveFromCell(inp, dRow, dCol);
+            while (nr >= 0 && nr <= maxRow && nc >= 0 && nc <= maxCol) {
+                const target = gridMap.get(`${nr}_${nc}`);
+                if (target) {
+                    target.focus();
+                    target.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' });
+                    break;
+                }
+                if (e.key === 'ArrowUp') nr--;
+                else if (e.key === 'ArrowDown') nr++;
+                else if (e.key === 'ArrowLeft') nc--;
+                else if (e.key === 'ArrowRight') nc++;
+            }
         });
     });
-}
-
-function moveFromCell(sourceInp, dRow, dCol) {
-    if (!sourceInp) return;
-    let nr = Number(sourceInp.dataset.r) + dRow;
-    let nc = Number(sourceInp.dataset.c) + dCol;
-
-    while (nr >= 0 && nr <= maxRow && nc >= 0 && nc <= maxCol) {
-        const target = gridMap.get(`${nr}_${nc}`);
-        if (target) {
-            target.focus();
-            lastFocusedCell = target;
-            target.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' });
-            break;
-        }
-        nr += dRow;
-        nc += dCol;
-    }
-}
-
-function moveFocusedBy(dRow, dCol) {
-    const active = (document.activeElement && document.activeElement.classList.contains('cell-inp'))
-        ? document.activeElement
-        : lastFocusedCell;
-    if (active) moveFromCell(active, dRow, dCol);
-}
-
-function applyQuickValue(newVal) {
-    const el = (document.activeElement && document.activeElement.classList.contains('cell-inp'))
-        ? document.activeElement
-        : lastFocusedCell;
-    if (!el) return;
-    el.focus();
-    el.value = newVal;
-    onCellInput(el, el.dataset.date, el.dataset.lesson, el.dataset.cls, el.dataset.sub, el.dataset.sid, el.dataset.sname);
 }
 
 function openLtModal(date, lesson, className, subject) {
