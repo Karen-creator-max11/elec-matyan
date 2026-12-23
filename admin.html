@@ -227,13 +227,13 @@
         <div class="form-group"><label>Անուն Ազգանուն</label><input id="eName"></div>
         <div class="form-group">
             <label>Դեր</label>
-            <select id="eRole">
+            <select id="eRole" onchange="renderEditExtraInput()">
                 <option value="student">Աշակերտ</option>
                 <option value="teacher">Ուսուցիչ</option>
                 <option value="admin">Ադմինիստրատոր</option>
             </select>
         </div>
-        <div class="form-group"><label>Լրացուցիչ (Դասարան կամ Առարկա(Դասարաններ))</label><input id="eExtra"></div>
+        <div id="editExtraContainer"></div>
         <div class="form-group"><label>Մուտքանուն</label><input id="eUser"></div>
         <div class="form-group"><label>Գաղտնաբառ</label><input id="ePass"></div>
         <div style="display:flex;gap:10px;justify-content:flex-end;">
@@ -267,6 +267,35 @@ function renderExtraInput() {
     } else if (role === 'teacher') {
         const subChecks = db.subjects.map(s => `<label style="display:inline-flex;align-items:center;gap:5px;margin-right:10px;font-size:13px;"><input type="checkbox" class="t-sub-chk" value="${s}"> ${s}</label>`).join('');
         const clsChecks = db.classes.map(c => `<label style="display:inline-flex;align-items:center;gap:5px;margin-right:10px;font-size:13px;"><input type="checkbox" class="t-cls-chk" value="${c}"> ${c}</label>`).join('');
+        cont.innerHTML = `<div class="form-group"><label>Առարկաներ</label><div>${subChecks || '—'}</div></div><div class="form-group"><label>Դասարաններ</label><div>${clsChecks || '—'}</div></div>`;
+    } else {
+        cont.innerHTML = '';
+    }
+}
+
+function renderEditExtraInput(currentExtra = '') {
+    const role = document.getElementById('eRole').value;
+    const cont = document.getElementById('editExtraContainer');
+    if (role === 'student') {
+        const opts = (db.classes || []).map(c =>
+            `<option value="${c}" ${String(currentExtra).trim() === String(c).trim() ? 'selected' : ''}>${c}</option>`
+        ).join('');
+        cont.innerHTML = `<div class="form-group"><label>Դասարան</label><select id="eClass">${opts}</select></div>`;
+    } else if (role === 'teacher') {
+        let selectedSubs = [], selectedClss = [];
+        if (currentExtra && currentExtra.includes('(')) {
+            const parts = currentExtra.split('(');
+            selectedSubs = parts[0].split(',').map(x => x.trim()).filter(Boolean);
+            selectedClss = parts[1].replace(')', '').split(',').map(x => x.trim()).filter(Boolean);
+        } else if (currentExtra) {
+            selectedSubs = currentExtra.split(',').map(x => x.trim()).filter(Boolean);
+        }
+        const subChecks = (db.subjects || []).map(s =>
+            `<label style="display:inline-flex;align-items:center;gap:5px;margin-right:10px;font-size:13px;"><input type="checkbox" class="e-sub-chk" value="${s}" ${selectedSubs.includes(s) ? 'checked' : ''}> ${s}</label>`
+        ).join('');
+        const clsChecks = (db.classes || []).map(c =>
+            `<label style="display:inline-flex;align-items:center;gap:5px;margin-right:10px;font-size:13px;"><input type="checkbox" class="e-cls-chk" value="${c}" ${selectedClss.includes(c) ? 'checked' : ''}> ${c}</label>`
+        ).join('');
         cont.innerHTML = `<div class="form-group"><label>Առարկաներ</label><div>${subChecks || '—'}</div></div><div class="form-group"><label>Դասարաններ</label><div>${clsChecks || '—'}</div></div>`;
     } else {
         cont.innerHTML = '';
@@ -399,7 +428,7 @@ function openEditModal(u) {
     document.getElementById('eId').value = u.id;
     document.getElementById('eName').value = u.name;
     document.getElementById('eRole').value = u.role;
-    document.getElementById('eExtra').value = u.extra || '';
+    renderEditExtraInput(u.extra || '');
     document.getElementById('eUser').value = u.username;
     document.getElementById('ePass').value = u.password;
     document.getElementById('editModal').style.display = 'flex';
@@ -408,12 +437,21 @@ function openEditModal(u) {
 function closeEditModal() { document.getElementById('editModal').style.display = 'none'; }
 
 async function saveEditUser() {
+    const role = document.getElementById('eRole').value;
+    let extra = '';
+    if (role === 'student') extra = document.getElementById('eClass')?.value || '';
+    else if (role === 'teacher') {
+        const subs = Array.from(document.querySelectorAll('.e-sub-chk:checked')).map(x => x.value);
+        const clss = Array.from(document.querySelectorAll('.e-cls-chk:checked')).map(x => x.value);
+        extra = `${subs.join(', ')}(${clss.join(', ')})`;
+    }
+
     const payload = {
         action: "editUser",
         id: document.getElementById('eId').value,
         name: document.getElementById('eName').value.trim(),
-        role: document.getElementById('eRole').value,
-        extra: document.getElementById('eExtra').value.trim(),
+        role,
+        extra,
         username: document.getElementById('eUser').value.trim(),
         password: document.getElementById('ePass').value.trim()
     };
