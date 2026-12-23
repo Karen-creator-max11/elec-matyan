@@ -351,7 +351,6 @@ document.getElementById('tTitle').innerText = `Ուսուցիչ՝ ${me.name}`;
 document.getElementById('selMonth').value = new Date().toISOString().slice(0, 7);
 function logout() { localStorage.removeItem('current_user'); window.location.href = 'index.html'; }
 
-const isTouchDevice = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
 let db = { users: [], schedules: [], grades: [], lessonTypes: [], semesterOpen: false, activeSemester: "1-ին կիսամյակ", semester1Closed: false, semesterGrades: [] };
 let pendingChanges = {}, semItemsMap = {}, myClasses = [], mySubs = [], activeLtTarget = null;
 let activeSemTarget = { cls: "", sub: "" };
@@ -524,7 +523,7 @@ function renderJournal() {
         return;
     }
 
-    const inputModeAttr = isTouchDevice ? `inputmode="numeric" pattern="[0-9]*"` : `inputmode="text"`;
+    const inputModeAttr = `inputmode="text"`;
 
     let head = `<tr><th class="col-num">№</th><th class="col-name">Ազգանուն Անուն (${cls})</th>` +
         lessons.map(l => {
