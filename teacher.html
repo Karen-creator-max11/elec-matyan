@@ -92,6 +92,27 @@
             font-size: 16px; font-weight: 600; color: #0f172a; background: #fff; min-height: 42px;
         }
 
+        .touch-pad {
+            display: none; align-items: center; justify-content: space-between; gap: 10px;
+            background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 12px;
+            padding: 8px 12px; margin-bottom: 12px; box-shadow: 0 2px 8px rgba(15,23,42,0.04);
+        }
+        .touch-pad-group { display: flex; align-items: center; gap: 6px; }
+        .tpad-btn {
+            width: 38px; height: 36px; border-radius: 8px; border: 1px solid #cbd5e1;
+            background: #f8fafc; color: #0f172a; font-weight: 800; font-size: 15px;
+            cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+        }
+        .tpad-btn:active { background: #dbeafe; border-color: #2563eb; color: #1d4ed8; }
+        .tpad-b {
+            height: 36px; padding: 0 12px; border-radius: 8px; border: 1px solid #fca5a5;
+            background: #fef2f2; color: #dc2626; font-weight: 800; font-size: 14px; cursor: pointer;
+        }
+        .tpad-clr {
+            height: 36px; padding: 0 10px; border-radius: 8px; border: 1px solid #cbd5e1;
+            background: #ffffff; color: #475569; font-weight: 700; font-size: 12px; cursor: pointer;
+        }
+
         .journal-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; box-shadow: 0 2px 10px rgba(15,23,42,0.03); }
         .journal-table { width: 100%; border-collapse: collapse; margin: 0; background: #ffffff; }
         .journal-table thead th { background: #f8fafc; color: #475569; font-weight: 700; font-size: 12.5px; padding: 10px 6px; border-bottom: 1.5px solid #e2e8f0; text-align: center; white-space: nowrap; }
@@ -140,6 +161,14 @@
         .cell-inp.absent { background: #fef2f2; color: #dc2626; border-color: #fca5a5; }
         .cell-inp.graded { background: #eff6ff; color: #1d4ed8; border-color: #93c5fd; }
         .cell-inp.dirty { border-color: #f59e0b; box-shadow: 0 0 0 2.5px rgba(245,158,11,0.22); }
+        .cell-inp.locked {
+            background: #f1f5f9 !important; color: #475569 !important;
+            border-color: #cbd5e1 !important; cursor: not-allowed; opacity: 0.85;
+        }
+        .lock-badge {
+            display: inline-block; margin-left: 6px; padding: 2px 7px; border-radius: 6px;
+            font-size: 11px; font-weight: 700; background: #e2e8f0; color: #334155;
+        }
 
         .save-bar { display: flex; justify-content: space-between; align-items: center; margin-top: 18px; padding-top: 16px; border-top: 1px solid #e2e8f0; flex-wrap: wrap; gap: 12px; }
         .btn-save { background: #10b981; color: #fff; border: none; padding: 12px 22px; border-radius: 10px; font-size: 14.5px; font-weight: 700; cursor: pointer; min-height: 44px; }
@@ -150,13 +179,14 @@
         .modal-box { background: #fff; width: 100%; max-width: 850px; max-height: 90vh; overflow-y: auto; border-radius: 16px; padding: 22px; box-shadow: 0 25px 50px rgba(0,0,0,0.3); border-top: 5px solid #ef4444; }
         .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; border-bottom: 1px solid #e2e8f0; padding-bottom: 12px; gap: 10px; }
         .close-btn { background: #fee2e2; color: #b91c1c; border: none; width: 34px; height: 34px; min-width: 34px; border-radius: 8px; font-weight: 800; font-size: 16px; cursor: pointer; }
+        .sem-banner { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; background: #eff6ff; border: 1px solid #93c5fd; color: #1e3a8a; padding: 10px 14px; border-radius: 10px; margin-bottom: 12px; font-size: 13px; font-weight: 700; }
         .modal-table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
         .modal-table { width: 100%; border-collapse: collapse; margin-top: 6px; }
         .modal-table th { background: #f8fafc; color: #334155; padding: 10px; text-align: left; border-bottom: 1.5px solid #e2e8f0; font-size: 13px; white-space: nowrap; }
         .modal-table td { padding: 10px; border-bottom: 1px solid #f1f5f9; font-size: 13.5px; }
         .grade-badge { display: inline-block; padding: 4px 11px; border-radius: 8px; font-weight: 800; background: #fef08a; color: #854d0e; border: 1px solid #f59e0b; }
         .btn-row-save { background: #10b981; color: #fff; border: none; padding: 8px 14px; border-radius: 8px; font-size: 13px; font-weight: 700; cursor: pointer; white-space: nowrap; }
-        .btn-row-save.saved { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+        .btn-row-save.saved { background: #dcfce7; color: #166534; border: 1px solid #86efac; cursor: default; }
 
         .lt-option {
             width: 100%; padding: 14px 16px; border-radius: 12px; border: 1.5px solid #e2e8f0;
@@ -172,6 +202,7 @@
             .sidebar { width: 205px; min-width: 205px; padding: 20px 12px; }
             .main-content { padding: 24px 22px; }
             .classes-grid { grid-template-columns: repeat(auto-fill, minmax(185px, 1fr)); gap: 14px; }
+            .touch-pad { display: flex; }
         }
 
         @media (max-width: 768px) {
@@ -196,6 +227,7 @@
             .j-controls { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
             .j-controls input[type="month"] { grid-column: 1 / -1; }
 
+            .touch-pad { display: flex; flex-wrap: wrap; }
             .journal-table th.col-num, .journal-table td.col-num { width: 32px; min-width: 32px; font-size: 12.5px; padding: 8px 4px; }
             .journal-table th.col-name, .journal-table td.col-name { left: 32px; min-width: 135px; max-width: 150px; font-size: 13px; padding: 8px 8px; line-height: 1.25; }
 
@@ -240,6 +272,20 @@
                 <input type="month" id="selMonth" onchange="renderJournal()">
             </div>
         </div>
+
+        <div id="touchPad" class="touch-pad">
+            <div class="touch-pad-group">
+                <button type="button" class="tpad-btn" onmousedown="event.preventDefault()" onclick="moveFocusedBy(-1, 0)" title="Վերև">↑</button>
+                <button type="button" class="tpad-btn" onmousedown="event.preventDefault()" onclick="moveFocusedBy(1, 0)" title="Ներքև">↓</button>
+                <button type="button" class="tpad-btn" onmousedown="event.preventDefault()" onclick="moveFocusedBy(0, -1)" title="Ձախ">←</button>
+                <button type="button" class="tpad-btn" onmousedown="event.preventDefault()" onclick="moveFocusedBy(0, 1)" title="Աջ">→</button>
+            </div>
+            <div class="touch-pad-group">
+                <button type="button" class="tpad-b" onmousedown="event.preventDefault()" onclick="applyQuickValue('բ')">բ</button>
+                <button type="button" class="tpad-clr" onmousedown="event.preventDefault()" onclick="applyQuickValue('')">Մաքրել</button>
+            </div>
+        </div>
+
         <div id="journalArea"></div>
     </div>
 </main>
@@ -289,6 +335,7 @@
             </div>
             <button class="close-btn" onclick="closeSemModal()">✕</button>
         </div>
+        <div id="semBanner" class="sem-banner"></div>
         <div id="modalBody" class="modal-table-wrap"></div>
         <div style="display:flex;justify-content:flex-end;margin-top:18px;padding-top:14px;border-top:1px solid #e2e8f0;">
             <button onclick="closeSemModal()" style="background:#e2e8f0;color:#334155;border:none;padding:10px 20px;border-radius:9px;font-weight:700;cursor:pointer;min-height:42px;">Փակել պատուհանը</button>
@@ -297,15 +344,18 @@
 </div>
 
 <script>
-const URL = "https://script.google.com/macros/s/AKfycbz2NPRr0rfe38BDvZNObI5YPnVByJMzdZU_8S5sI_rlmo-zF34cR4elJMc0A6hSGV9Q/exec";
+const URL = "https://script.google.com/macros/s/AKfycbwbZiL7dHq61XWQcVSJEKsrf4DaK5aEuXw2DENhtMioobR0V1za3dpSiecJucnatUSJ/exec";
 const me = JSON.parse(localStorage.getItem('current_user'));
 if (!me || me.role !== 'teacher') window.location.href = 'index.html';
 document.getElementById('tTitle').innerText = `Ուսուցիչ՝ ${me.name}`;
 document.getElementById('selMonth').value = new Date().toISOString().slice(0, 7);
 function logout() { localStorage.removeItem('current_user'); window.location.href = 'index.html'; }
 
-let db = { users: [], schedules: [], grades: [], lessonTypes: [], semesterOpen: false, semesterGrades: [] };
+const isTouchDevice = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
+let db = { users: [], schedules: [], grades: [], lessonTypes: [], semesterOpen: false, activeSemester: "1-ին կիսամյակ", semester1Closed: false, semesterGrades: [] };
 let pendingChanges = {}, semItemsMap = {}, myClasses = [], mySubs = [], activeLtTarget = null;
+let activeSemTarget = { cls: "", sub: "" };
+let lastFocusedCell = null, gridMap = new Map(), maxRow = 0, maxCol = 0;
 
 function formatLastFirst(fullName) {
     const parts = fullName.trim().split(/\s+/);
@@ -320,6 +370,43 @@ function getSortedStudents(cls) {
         .filter(u => u.role === 'student' && u.extra === cls)
         .map(u => ({ ...u, displayName: formatLastFirst(u.name) }))
         .sort((a, b) => a.displayName.localeCompare(b.displayName));
+}
+
+function isFirstSemesterMonth(ym) {
+    const m = Number(String(ym || '').slice(5, 7));
+    return m >= 9 && m <= 12;
+}
+
+function getSemesterByDate(dateStr) {
+    const m = Number(String(dateStr || '').slice(5, 7));
+    if (m >= 9 && m <= 12) return "1-ին կիսամյակ";
+    if (m >= 1 && m <= 5) return "2-րդ կիսամյակ";
+    return null;
+}
+
+function getEffectiveActiveSemester() {
+    if (db.semester1Closed) return "2-րդ կիսամյակ";
+    const adminSem = db.activeSemester || "1-ին կիսամյակ";
+    if (adminSem === "2-րդ կիսամյակ" && !db.semesterOpen) {
+        return "1-ին կիսամյակ";
+    }
+    return adminSem;
+}
+
+function isSemesterLocked(cls, sub, studentId, semester) {
+    if (db.semester1Closed && semester === "1-ին կիսամյակ") return true;
+    return (db.semesterGrades || []).some(sg =>
+        sg.className === cls &&
+        sg.subject === sub &&
+        String(sg.studentId) === String(studentId) &&
+        (sg.semester || "1-ին կիսամյակ") === semester
+    );
+}
+
+function isDateLockedForStudent(dateStr, cls, sub, studentId) {
+    const sem = getSemesterByDate(dateStr);
+    if (!sem) return false;
+    return isSemesterLocked(cls, sub, studentId, sem);
 }
 
 async function initTeacher() {
@@ -343,6 +430,13 @@ async function initTeacher() {
 
     document.getElementById('selClass').innerHTML = myClasses.map(c => `<option value="${c}">${c}</option>`).join('');
     document.getElementById('selSub').innerHTML = mySubs.map(s => `<option value="${s}">${s}</option>`).join('');
+
+    const curMonth = document.getElementById('selMonth').value;
+    if (db.semester1Closed && isFirstSemesterMonth(curMonth)) {
+        const year = curMonth ? curMonth.slice(0, 4) : String(new Date().getFullYear());
+        document.getElementById('selMonth').value = `${year}-02`;
+    }
+
     renderClassesGrid();
 }
 
@@ -403,12 +497,19 @@ function getLessonType(date, lesson, className, subject) {
 
 function renderJournal() {
     pendingChanges = {};
+    lastFocusedCell = null;
     const cls = document.getElementById('selClass').value;
     const sub = document.getElementById('selSub').value;
     const month = document.getElementById('selMonth').value;
     document.getElementById('mainHeading').innerText = `${cls} դասարանի մատյան`;
 
     const area = document.getElementById('journalArea');
+
+    if (db.semester1Closed && isFirstSemesterMonth(month)) {
+        area.innerHTML = `<div class="alert-msg">1-ին կիսամյակի արդյունքներն ամփոփված են։ Այս էջը փակ է․ անցեք 2-րդ կիսամյակի (Հունվար–Մայիս) ամիսներին։</div>`;
+        return;
+    }
+
     const lessons = db.schedules
         .filter(s => s.teacher === me.name && s.className === cls && s.subject === sub && s.date.startsWith(month))
         .sort((a, b) => a.date.localeCompare(b.date) || a.lesson.localeCompare(b.lesson));
@@ -423,6 +524,8 @@ function renderJournal() {
         return;
     }
 
+    const inputModeAttr = isTouchDevice ? `inputmode="numeric" pattern="[0-9]*"` : `inputmode="text"`;
+
     let head = `<tr><th class="col-num">№</th><th class="col-name">Ազգանուն Անուն (${cls})</th>` +
         lessons.map(l => {
             const lt = getLessonType(l.date, l.lesson, cls, sub);
@@ -436,15 +539,21 @@ function renderJournal() {
         }).join('') + `</tr>`;
 
     let body = students.map((st, rIdx) => {
+        const lockedSems = ["1-ին կիսամյակ", "2-րդ կիսամյակ"].filter(sem => isSemesterLocked(cls, sub, st.id, sem));
+        const lockLabel = lockedSems.length ? `<span class="lock-badge">🔒 ${lockedSems.join(', ')}</span>` : '';
+
         let cells = lessons.map((l, cIdx) => {
             const lt = getLessonType(l.date, l.lesson, cls, sub);
             const tdClass = lt === 'ԹԳԱ' ? 'col-tma' : (lt === 'ԿԱԳԱ' ? 'col-kaga' : '');
             const found = db.grades.find(g => g.date === l.date && g.lesson === l.lesson && g.className === cls && g.subject === sub && String(g.studentId) === String(st.id));
             const val = found ? found.value : "";
-            const clsStyle = val === 'բ' ? 'absent' : (val ? 'graded' : '');
-            return `<td class="${tdClass}"><input type="text" maxlength="2" data-r="${rIdx}" data-c="${cIdx}" class="cell-inp ${clsStyle}" value="${val}" oninput="onCellInput(this, '${l.date}', '${l.lesson}', '${cls}', '${sub}', '${st.id}', '${st.name}')"></td>`;
+            const isLocked = isDateLockedForStudent(l.date, cls, sub, st.id);
+            const clsStyle = (val === 'բ' ? 'absent ' : (val ? 'graded ' : '')) + (isLocked ? 'locked' : '');
+            const disabledAttr = isLocked ? 'disabled title="Կիսամյակային գնահատականը հաստատված է"' : '';
+
+            return `<td class="${tdClass}"><input type="text" maxlength="2" ${disabledAttr} ${inputModeAttr} data-r="${rIdx}" data-c="${cIdx}" data-locked="${isLocked ? '1' : '0'}" data-date="${l.date}" data-lesson="${l.lesson}" data-cls="${cls}" data-sub="${sub}" data-sid="${st.id}" data-sname="${st.name}" class="cell-inp ${clsStyle}" value="${val}" oninput="onCellInput(this, '${l.date}', '${l.lesson}', '${cls}', '${sub}', '${st.id}', '${st.name}')"></td>`;
         }).join('');
-        return `<tr><td class="col-num">${rIdx + 1}</td><td class="col-name">${st.displayName}</td>${cells}</tr>`;
+        return `<tr><td class="col-num">${rIdx + 1}</td><td class="col-name">${st.displayName}${lockLabel}</td>${cells}</tr>`;
     }).join('');
 
     const semBtnHTML = db.semesterOpen
@@ -454,7 +563,7 @@ function renderJournal() {
     area.innerHTML = `
         <div class="journal-wrap"><table class="journal-table"><thead>${head}</thead><tbody>${body}</tbody></table></div>
         <div class="save-bar">
-            <span style="font-size:13.5px;color:#64748b;">* Թույլատրվում է միայն <strong>1-10</strong> թվերը և փոքրատառ <strong>բ</strong>։ Սլաքները (← ↑ ↓ →) տեղաշարժում են միայն վանդակների միջև։</span>
+            <span style="font-size:13.5px;color:#64748b;">* 1-ին կիսամյակ՝ Սեպ–Դեկ, 2-րդ կիսամյակ՝ Հուն–Մայ։ Հաստատված կիսամյակի վանդակները կողպված են։</span>
             <div style="display:flex;gap:12px;flex-wrap:wrap;">
                 <button id="btnSaveJournal" class="btn-save" onclick="saveAllJournal()">Պահպանել մատյանը</button>
                 ${semBtnHTML}
@@ -466,10 +575,12 @@ function renderJournal() {
 
 function bindGridArrowNavigation() {
     const inputs = Array.from(document.querySelectorAll('.journal-table input.cell-inp'));
+    gridMap = new Map();
+    maxRow = 0;
+    maxCol = 0;
     if (!inputs.length) return;
 
-    const gridMap = new Map();
-    let maxRow = 0, maxCol = 0;
+    lastFocusedCell = inputs.find(i => !i.disabled) || inputs[0];
 
     inputs.forEach(inp => {
         const r = Number(inp.dataset.r);
@@ -479,6 +590,7 @@ function bindGridArrowNavigation() {
         if (c > maxCol) maxCol = c;
 
         inp.addEventListener('focus', () => {
+            lastFocusedCell = inp;
             setTimeout(() => {
                 if (document.activeElement === inp) inp.select();
             }, 0);
@@ -488,26 +600,50 @@ function bindGridArrowNavigation() {
             if (!['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.key)) return;
             e.preventDefault();
 
-            let nr = r, nc = c;
-            if (e.key === 'ArrowUp') nr = r - 1;
-            else if (e.key === 'ArrowDown') nr = r + 1;
-            else if (e.key === 'ArrowLeft') nc = c - 1;
-            else if (e.key === 'ArrowRight') nc = c + 1;
+            let dRow = 0, dCol = 0;
+            if (e.key === 'ArrowUp') dRow = -1;
+            else if (e.key === 'ArrowDown') dRow = 1;
+            else if (e.key === 'ArrowLeft') dCol = -1;
+            else if (e.key === 'ArrowRight') dCol = 1;
 
-            while (nr >= 0 && nr <= maxRow && nc >= 0 && nc <= maxCol) {
-                const target = gridMap.get(`${nr}_${nc}`);
-                if (target) {
-                    target.focus();
-                    target.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' });
-                    break;
-                }
-                if (e.key === 'ArrowUp') nr--;
-                else if (e.key === 'ArrowDown') nr++;
-                else if (e.key === 'ArrowLeft') nc--;
-                else if (e.key === 'ArrowRight') nc++;
-            }
+            moveFromCell(inp, dRow, dCol);
         });
     });
+}
+
+function moveFromCell(sourceInp, dRow, dCol) {
+    if (!sourceInp) return;
+    let nr = Number(sourceInp.dataset.r) + dRow;
+    let nc = Number(sourceInp.dataset.c) + dCol;
+
+    while (nr >= 0 && nr <= maxRow && nc >= 0 && nc <= maxCol) {
+        const target = gridMap.get(`${nr}_${nc}`);
+        if (target) {
+            target.focus();
+            lastFocusedCell = target;
+            target.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' });
+            break;
+        }
+        nr += dRow;
+        nc += dCol;
+    }
+}
+
+function moveFocusedBy(dRow, dCol) {
+    const active = (document.activeElement && document.activeElement.classList.contains('cell-inp'))
+        ? document.activeElement
+        : lastFocusedCell;
+    if (active) moveFromCell(active, dRow, dCol);
+}
+
+function applyQuickValue(newVal) {
+    const el = (document.activeElement && document.activeElement.classList.contains('cell-inp'))
+        ? document.activeElement
+        : lastFocusedCell;
+    if (!el || el.disabled) return;
+    el.focus();
+    el.value = newVal;
+    onCellInput(el, el.dataset.date, el.dataset.lesson, el.dataset.cls, el.dataset.sub, el.dataset.sid, el.dataset.sname);
 }
 
 function openLtModal(date, lesson, className, subject) {
@@ -538,6 +674,7 @@ async function selectLessonType(type) {
 }
 
 function onCellInput(el, date, lesson, className, subject, studentId, studentName) {
+    if (el.disabled || el.dataset.locked === '1') return;
     const v = el.value.trim();
     if (v !== "" && v !== "բ" && !/^(10|[1-9])$/.test(v)) { el.value = ""; return; }
     el.className = 'cell-inp dirty ' + (v === 'բ' ? 'absent' : (v ? 'graded' : ''));
@@ -545,7 +682,7 @@ function onCellInput(el, date, lesson, className, subject, studentId, studentNam
 }
 
 async function saveAllJournal() {
-    const items = Object.values(pendingChanges);
+    const items = Object.values(pendingChanges).filter(item => !isDateLockedForStudent(item.date, item.className, item.subject, item.studentId));
     if (!items.length) return alert("Նոր փոփոխություններ չկան պահպանելու համար։");
     const btn = document.getElementById('btnSaveJournal');
     btn.disabled = true; btn.innerText = "Պահպանվում է...";
@@ -568,15 +705,58 @@ async function saveAllJournal() {
 
 function openSemForClass(cls, sub) {
     if (Object.keys(pendingChanges).length > 0) return alert("Նախ սեղմեք «Պահպանել մատյանը», հետո բացեք ամփոփման պատուհանը։");
+    activeSemTarget = { cls, sub };
+    refreshSemModalRows();
+    document.getElementById('semModal').style.display = 'flex';
+}
+
+function refreshSemModalRows() {
+    const { cls, sub } = activeSemTarget;
+    const semester = getEffectiveActiveSemester();
+    const periodLabel = semester === "1-ին կիսամյակ" ? "Սեպտեմբեր – Դեկտեմբեր" : "Հունվար – Մայիս";
     const students = getSortedStudents(cls);
     const today = new Date().toISOString().slice(0, 10);
+    const isLockedSem1 = !!db.semester1Closed && semester === "1-ին կիսամյակ";
 
     document.getElementById('modalTitle').innerText = `Կիսամյակի Ամփոփում (Σ) — ${cls} (${sub})`;
-    document.getElementById('modalSubTitle').innerText = "Սեղմեք «Պահպանել» յուրաքանչյուր աշակերտի կիսամյակային գնահատականը հաստատելու համար";
+    document.getElementById('modalSubTitle').innerText = isLockedSem1
+        ? "1-ին կիսամյակն ամփոփված է․ ցուցադրվում են միայն կիսամյակային գնահատականները։"
+        : "Հաստատելուց հետո աշակերտի այդ կիսամյակի գնահատականները կողպվում են։";
+    document.getElementById('semBanner').innerHTML = `
+        <span>Ակտիվ կիսամյակ՝ <strong>${semester}</strong> (${periodLabel})</span>
+        <span>${isLockedSem1 ? "Փակված / Ամփոփված" : "Կիսամյակի ընտրությունը հասանելի է միայն ադմինին"}</span>
+    `;
+
+    if (isLockedSem1) {
+        const rowsHTML = students.map((st, idx) => {
+            const savedRec = (db.semesterGrades || []).find(sg =>
+                sg.className === cls && sg.subject === sub &&
+                String(sg.studentId) === String(st.id) &&
+                (sg.semester || "1-ին կիսամյակ") === semester
+            );
+            const finalVal = savedRec ? savedRec.finalGrade : "—";
+            const badge = finalVal !== "—" ? `<span class="grade-badge">${finalVal}</span>` : "—";
+            return `<tr>
+                <td style="text-align:center;font-weight:700;">${idx + 1}</td>
+                <td style="white-space:nowrap;"><strong>${st.displayName}</strong></td>
+                <td style="text-align:center;">${badge}</td>
+                <td style="text-align:center;"><span class="lock-badge">🔒 Հաստատված է</span></td>
+            </tr>`;
+        }).join('');
+        document.getElementById('modalBody').innerHTML = `<table class="modal-table"><thead><tr><th style="width:40px;text-align:center;">№</th><th>Ազգանուն Անուն</th><th style="text-align:center;">Կիսամյակային</th><th style="text-align:center;">Կարգավիճակ</th></tr></thead><tbody>${rowsHTML}</tbody></table>`;
+        return;
+    }
 
     semItemsMap = {};
     let rowsHTML = students.map((st, idx) => {
-        const list = db.grades.filter(g => String(g.studentId) === String(st.id) && g.className === cls && g.subject === sub && g.value !== 'բ' && g.value !== '');
+        const list = db.grades.filter(g =>
+            String(g.studentId) === String(st.id) &&
+            g.className === cls &&
+            g.subject === sub &&
+            g.value !== 'բ' &&
+            g.value !== '' &&
+            getSemesterByDate(g.date) === semester
+        );
         const gradesStr = list.length ? list.map(x => x.value).join(', ') : '—';
         let avg = "-", finalGrade = "-";
 
@@ -584,20 +764,25 @@ function openSemForClass(cls, sub) {
             const sum = list.reduce((a, b) => a + Number(b.value), 0);
             avg = (sum / list.length).toFixed(2);
             finalGrade = Math.round(sum / list.length);
-            semItemsMap[st.id] = { className: cls, subject: sub, studentId: st.id, studentName: st.name, avg, finalGrade, teacher: me.name, date: today };
+            semItemsMap[st.id] = { className: cls, subject: sub, studentId: st.id, studentName: st.name, semester, avg, finalGrade, teacher: me.name, date: today };
         }
 
-        const alreadySaved = (db.semesterGrades || []).some(sg => sg.className === cls && sg.subject === sub && String(sg.studentId) === String(st.id));
+        const alreadySaved = (db.semesterGrades || []).some(sg =>
+            sg.className === cls && sg.subject === sub &&
+            String(sg.studentId) === String(st.id) &&
+            (sg.semester || "1-ին կիսամյակ") === semester
+        );
         const badge = finalGrade !== "-" ? `<span class="grade-badge">${finalGrade}</span>` : "—";
-        const actionBtn = finalGrade !== "-"
-            ? `<button id="btnSemSt_${st.id}" class="btn-row-save ${alreadySaved ? 'saved' : ''}" onclick="saveSingleStudentSem('${st.id}')">${alreadySaved ? 'Պահպանված է ✓' : 'Պահպանել'}</button>`
-            : `<span style="color:#94a3b8;font-size:12.5px;">Գնահատական չկա</span>`;
+        const actionBtn = alreadySaved
+            ? `<button id="btnSemSt_${st.id}" class="btn-row-save saved" disabled>Հաստատված է ✓</button>`
+            : (finalGrade !== "-"
+                ? `<button id="btnSemSt_${st.id}" class="btn-row-save" onclick="saveSingleStudentSem('${st.id}')">Պահպանել</button>`
+                : `<span style="color:#94a3b8;font-size:12.5px;">Գնահատական չկա</span>`);
 
         return `<tr><td style="text-align:center;font-weight:700;">${idx + 1}</td><td style="white-space:nowrap;"><strong>${st.displayName}</strong></td><td>${gradesStr}</td><td><strong>${avg}</strong></td><td style="text-align:center;">${badge}</td><td style="text-align:center;">${actionBtn}</td></tr>`;
     }).join('');
 
-    document.getElementById('modalBody').innerHTML = `<table class="modal-table"><thead><tr><th style="width:40px;text-align:center;">№</th><th>Ազգանուն Անուն</th><th>Ընթացիկ գնահատականներ</th><th>Միջին բալ</th><th style="text-align:center;">Կիսամյակային</th><th style="text-align:center;">Գործողություն</th></tr></thead><tbody>${rowsHTML}</tbody></table>`;
-    document.getElementById('semModal').style.display = 'flex';
+    document.getElementById('modalBody').innerHTML = `<table class="modal-table"><thead><tr><th style="width:40px;text-align:center;">№</th><th>Ազգանուն Անուն</th><th>${semester}-ի գնահատականներ</th><th>Միջին բալ</th><th style="text-align:center;">Կիսամյակային</th><th style="text-align:center;">Գործողություն</th></tr></thead><tbody>${rowsHTML}</tbody></table>`;
 }
 
 function closeSemModal() { document.getElementById('semModal').style.display = 'none'; }
@@ -605,6 +790,8 @@ function closeSemModal() { document.getElementById('semModal').style.display = '
 async function saveSingleStudentSem(studentId) {
     const item = semItemsMap[studentId];
     if (!item) return;
+    if (!confirm(`Հաստատե՞լ ${item.studentName}-ի «${item.semester}»-ի վերջնական գնահատականը (${item.finalGrade})։ Հաստատելուց հետո այն հնարավոր չի լինի փոխել կամ ջնջել։`)) return;
+
     const btn = document.getElementById(`btnSemSt_${studentId}`);
     btn.disabled = true; btn.innerText = "Պահպանվում է...";
 
@@ -613,10 +800,11 @@ async function saveSingleStudentSem(studentId) {
         body: JSON.stringify({ action: "saveSemester", items: [item] })
     });
 
-    db.semesterGrades = (db.semesterGrades || []).filter(sg => !(sg.className === item.className && sg.subject === item.subject && String(sg.studentId) === String(item.studentId)));
+    db.semesterGrades = (db.semesterGrades || []).filter(sg => !(sg.className === item.className && sg.subject === item.subject && String(sg.studentId) === String(item.studentId) && (sg.semester || "1-ին կիսամյակ") === item.semester));
     db.semesterGrades.push(item);
 
-    btn.disabled = false; btn.classList.add('saved'); btn.innerText = "Պահպանված է ✓";
+    btn.disabled = true; btn.classList.add('saved'); btn.innerText = "Հաստատված է ✓";
+    renderJournal();
 }
 
 initTeacher();

@@ -18,42 +18,16 @@
         .filters label { font-size: 12px; margin-bottom: 4px; }
         .filters input, .filters select { font-size: 13px; padding: 6px 10px; min-height: 36px; border-radius: 8px; }
 
-        .days-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 12px;
-            align-items: start;
-        }
-
-        .day-card {
-            background: #fff;
-            border: 1px solid #cbd5e1;
-            border-radius: 10px;
-            overflow: hidden;
-            box-shadow: 0 2px 6px rgba(15,23,42,0.04);
-            font-size: 12px;
-        }
-        .day-header {
-            background: linear-gradient(90deg, #1e3a8a, #2563eb);
-            color: #fff;
-            padding: 6px 10px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-weight: 700;
-            font-size: 12px;
-        }
+        .days-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; align-items: start; }
+        .day-card { background: #fff; border: 1px solid #cbd5e1; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 6px rgba(15,23,42,0.04); font-size: 12px; }
+        .day-header { background: linear-gradient(90deg, #1e3a8a, #2563eb); color: #fff; padding: 6px 10px; display: flex; justify-content: space-between; align-items: center; font-weight: 700; font-size: 12px; }
         .day-header span { color: #fde68a; font-size: 11px; font-weight: 600; }
         .day-card table { margin: 0; border: none; border-radius: 0; box-shadow: none; width: 100%; border-collapse: collapse; }
         .day-card th { padding: 5px 8px; font-size: 11px; background: #f1f5f9; color: #475569; text-align: left; border-bottom: 1px solid #e2e8f0; font-weight: 700; }
         .day-card td { padding: 5px 8px; font-size: 11.5px; border-bottom: 1px solid #f1f5f9; vertical-align: middle; line-height: 1.25; }
         .day-card tr:last-child td { border-bottom: none; }
 
-        .g-pill {
-            display: inline-flex; align-items: center; justify-content: center;
-            min-width: 22px; height: 21px; padding: 0 5px; border-radius: 6px;
-            font-weight: 800; font-size: 11px; line-height: 1;
-        }
+        .g-pill { display: inline-flex; align-items: center; justify-content: center; min-width: 22px; height: 21px; padding: 0 5px; border-radius: 6px; font-weight: 800; font-size: 11px; line-height: 1; }
         .g-green { background: #dcfce7; color: #15803d; border: 1px solid #86efac; }
         .g-blue { background: #dbeafe; color: #1d4ed8; border: 1px solid #93c5fd; }
         .g-yellow { background: #fef9c3; color: #a16207; border: 1px solid #fde047; }
@@ -62,22 +36,21 @@
         .g-empty { color: #94a3b8; font-weight: 600; font-size: 11.5px; }
 
         .alert-msg { background: #fef2f2; color: #b91c1c; border: 1.5px solid #fecaca; padding: 18px; border-radius: 12px; text-align: center; font-weight: 700; font-size: 13.5px; }
-
         .lt-tag-tma { color: #16a34a; font-weight: 800; font-size: 10px; margin-left: 4px; background: #f0fdf4; padding: 1px 4px; border-radius: 4px; border: 1px solid #bbf7d0; }
         .lt-tag-kaga { color: #dc2626; font-weight: 800; font-size: 10px; margin-left: 4px; background: #fef2f2; padding: 1px 4px; border-radius: 4px; border: 1px solid #fecaca; }
 
         .modal-bg { display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.62); backdrop-filter: blur(3px); z-index: 999; align-items: center; justify-content: center; padding: 12px; }
-        .modal-box { background: #fff; width: 100%; max-width: 780px; max-height: 90vh; overflow-y: auto; border-radius: 18px; padding: 22px; box-shadow: 0 25px 50px rgba(0,0,0,0.32); border-top: 5px solid #f59e0b; }
+        .modal-box { background: #fff; width: 100%; max-width: 680px; max-height: 90vh; overflow-y: auto; border-radius: 18px; padding: 22px; box-shadow: 0 25px 50px rgba(0,0,0,0.32); border-top: 5px solid #f59e0b; }
         .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; border-bottom: 1.5px solid #e2e8f0; padding-bottom: 12px; gap: 10px; }
         .close-btn { background: #fee2e2; color: #b91c1c; border: none; width: 34px; height: 34px; min-width: 34px; border-radius: 8px; font-weight: 800; font-size: 16px; cursor: pointer; }
-        .modal-box th { background: #b45309; color: #fff; }
+        .modal-box th { background: #b45309; color: #fff; padding: 9px 12px; text-align: left; }
+        .modal-box td { padding: 9px 12px; border-bottom: 1px solid #f1f5f9; }
 
         @media (max-width: 1024px) {
             .days-grid { grid-template-columns: repeat(2, 1fr); }
             .stats-bar { grid-template-columns: 1fr 1fr; }
             .btn-sem-open { grid-column: 1 / -1; }
         }
-
         @media (max-width: 640px) {
             .days-grid { grid-template-columns: 1fr; gap: 10px; }
             .stats-bar, .filters { grid-template-columns: 1fr; gap: 10px; }
@@ -109,8 +82,8 @@
     <div class="modal-box">
         <div class="modal-head">
             <div>
-                <h3 style="margin:0;color:#92400e;font-size:17px;">★ Կիսամյակային Ամփոփիչ Գնահատականներ</h3>
-                <p style="margin:4px 0 0;font-size:13px;color:#64748b;">Ուսուցիչների կողմից հաստատված կիսամյակային արդյունքներ</p>
+                <h3 style="margin:0;color:#92400e;font-size:17px;">★ Կիսամյակային և Տարեկան Գնահատականներ</h3>
+                <p style="margin:4px 0 0;font-size:13px;color:#64748b;">1-ին կիսամյակ (Սեպ–Դեկ), 2-րդ կիսամյակ (Հուն–Մայ), Տարեկան՝ միջին թվաբանական</p>
             </div>
             <button class="close-btn" onclick="closeSemModal()">✕</button>
         </div>
@@ -122,7 +95,7 @@
 </div>
 
 <script>
-const URL = "https://script.google.com/macros/s/AKfycbz2NPRr0rfe38BDvZNObI5YPnVByJMzdZU_8S5sI_rlmo-zF34cR4elJMc0A6hSGV9Q/exec";
+const URL = "https://script.google.com/macros/s/AKfycbwbZiL7dHq61XWQcVSJEKsrf4DaK5aEuXw2DENhtMioobR0V1za3dpSiecJucnatUSJ/exec";
 const me = JSON.parse(localStorage.getItem('current_user'));
 if (!me || me.role !== 'student') window.location.href = 'index.html';
 document.getElementById('sTitle').innerText = `Աշակերտ՝ ${me.name}`;
@@ -134,13 +107,14 @@ const DAY_NAMES = ["Կիրակի", "Երկուշաբթի", "Երեքշաբթի",
 let db = { users: [], schedules: [], grades: [], lessonTypes: [], semesterGrades: [] };
 
 function getGradeBadgeHTML(val) {
-    if (!val) return `<span class="g-empty">—</span>`;
+    if (val === "" || val === null || val === undefined || val === "—") return `<span class="g-empty">—</span>`;
     if (val === 'բ') return `<span class="g-pill g-absent">բ</span>`;
     const num = Number(val);
-    if (num >= 9) return `<span class="g-pill g-green">${num}</span>`;
-    if (num >= 7) return `<span class="g-pill g-blue">${num}</span>`;
-    if (num >= 5) return `<span class="g-pill g-yellow">${num}</span>`;
-    return `<span class="g-pill g-red">${num}</span>`;
+    if (isNaN(num)) return `<span class="g-empty">—</span>`;
+    if (num >= 9) return `<span class="g-pill g-green">${val}</span>`;
+    if (num >= 7) return `<span class="g-pill g-blue">${val}</span>`;
+    if (num >= 5) return `<span class="g-pill g-yellow">${val}</span>`;
+    return `<span class="g-pill g-red">${val}</span>`;
 }
 
 function openSemModal() { document.getElementById('semModal').style.display = 'flex'; }
@@ -188,9 +162,27 @@ async function initStudent() {
     document.getElementById('sAbsBox').innerText = `Ընդհանուր Բացակայություններ՝ ${absCount}`;
 
     const mySem = (db.semesterGrades || []).filter(s => String(s.studentId) === String(me.id));
-    document.getElementById('semGradesArea').innerHTML = mySem.length
-        ? `<table><thead><tr><th>Առարկա</th><th>Միջին Բալ</th><th>Կիսամյակային</th><th>Ուսուցիչ</th><th>Ամսաթիվ</th></tr></thead><tbody>` + mySem.map(s => `<tr><td><strong>${s.subject}</strong></td><td>${s.avg}</td><td>${getGradeBadgeHTML(s.finalGrade)}</td><td style="white-space:nowrap;">${s.teacher}</td><td style="white-space:nowrap;">${s.date}</td></tr>`).join('') + `</tbody></table>`
-        : `<p style="color:#92400e;font-size:14.5px;font-weight:600;text-align:center;padding:18px;">Ուսուցիչների կողմից կիսամյակային գնահատականներ դեռ չեն ամփոփվել։</p>`;
+    const bySubject = {};
+
+    mySem.forEach(s => {
+        if (!bySubject[s.subject]) bySubject[s.subject] = { s1: null, s2: null };
+        if ((s.semester || "1-ին կիսամյակ") === "2-րդ կիսամյակ") bySubject[s.subject].s2 = s.finalGrade;
+        else bySubject[s.subject].s1 = s.finalGrade;
+    });
+
+    const subjects = Object.keys(bySubject).sort((a, b) => a.localeCompare(b));
+    document.getElementById('semGradesArea').innerHTML = subjects.length
+        ? `<table><thead><tr><th>Առարկա</th><th style="text-align:center;">1-ին կիսամյակ</th><th style="text-align:center;">2-րդ կիսամյակ</th><th style="text-align:center;">Տարեկան</th></tr></thead><tbody>` + subjects.map(sub => {
+            const { s1, s2 } = bySubject[sub];
+            const n1 = s1 !== null && s1 !== "" ? Number(s1) : null;
+            const n2 = s2 !== null && s2 !== "" ? Number(s2) : null;
+            let annual = null;
+            if (n1 !== null && n2 !== null && !isNaN(n1) && !isNaN(n2)) {
+                annual = Math.round((n1 + n2) / 2);
+            }
+            return `<tr><td><strong>${sub}</strong></td><td style="text-align:center;">${getGradeBadgeHTML(n1)}</td><td style="text-align:center;">${getGradeBadgeHTML(n2)}</td><td style="text-align:center;">${getGradeBadgeHTML(annual)}</td></tr>`;
+        }).join('') + `</tbody></table>`
+        : `<p style="color:#92400e;font-size:14.5px;font-weight:600;text-align:center;padding:18px;">Կիսամյակային գնահատականներ դեռ չեն ամփոփվել։</p>`;
 
     buildWeeks();
 }
