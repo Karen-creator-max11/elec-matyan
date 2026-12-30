@@ -157,7 +157,6 @@ const SEM_MONTHS = {
 let db = { users: [], schedules: [], grades: [], lessonTypes: [], semesterGrades: [] };
 
 function initSemesterSelect() {
-    // Եթե հիմա սեպտեմբեր-դեկտեմբեր է՝ 1-ին կիսամյակ, հակառակ դեպքում՝ 2-րդ
     const defaultSem = (curMonthNow >= 9 && curMonthNow <= 12) ? "1" : "2";
     document.getElementById('selSemester').value = defaultSem;
     buildMonths(true);
@@ -302,7 +301,7 @@ function renderDiary() {
                 ? `<span class="lt-tag-tma">ԹԳԱ</span>`
                 : (ltType === 'ԿԱԳԱ' ? `<span class="lt-tag-kaga">ԿԱԳԱ</span>` : ``);
 
-            const shortLesson = l.lesson.replace(/\s*\(\d{2}:\d{2}\)/, '');
+            const shortLesson = (l.lesson.match(/^\d+/) || [l.lesson])[0];
             return `<tr><td style="white-space:nowrap;"><strong>${shortLesson}</strong></td><td><strong>${l.subject}</strong>${ltBadge}</td><td style="text-align:right;">${badge}</td></tr>`;
         }).join('');
 
