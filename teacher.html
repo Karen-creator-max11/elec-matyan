@@ -36,12 +36,45 @@
         .page-heading { font-size: 30px; font-weight: 800; color: #0f172a; margin-bottom: 26px; }
         .section-label {
             display: flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 700;
-            color: #1e293b; margin-bottom: 22px;
+            color: #1e293b; margin-bottom: 16px;
         }
         .section-label::before {
             content: ""; display: inline-block; width: 4px; height: 20px;
             background: #2563eb; border-radius: 4px;
         }
+
+        /* Օրվա դասերի աղյուսակ */
+        .today-box {
+            background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px;
+            padding: 18px 20px; box-shadow: 0 4px 12px rgba(15,23,42,0.03);
+            margin-bottom: 30px; max-width: 1180px;
+        }
+        .today-head {
+            display: flex; justify-content: space-between; align-items: center;
+            flex-wrap: wrap; gap: 12px; margin-bottom: 14px;
+        }
+        .today-date-inp {
+            padding: 8px 12px; border: 1.5px solid #cbd5e1; border-radius: 9px;
+            font-size: 14px; font-weight: 600; color: #0f172a; background: #fff; min-height: 38px;
+        }
+        .today-table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+        .today-table { width: 100%; border-collapse: collapse; }
+        .today-table th {
+            background: #f1f5f9; color: #475569; font-weight: 700; font-size: 13px;
+            padding: 10px 14px; text-align: left; border-bottom: 1.5px solid #e2e8f0; white-space: nowrap;
+        }
+        .today-table td {
+            padding: 11px 14px; border-bottom: 1px solid #f1f5f9; font-size: 14.5px; vertical-align: middle;
+        }
+        .today-table tr:last-child td { border-bottom: none; }
+        .today-table tbody tr:hover { background: #f8fafc; cursor: pointer; }
+        .btn-open-lesson {
+            background: #eff6ff; color: #1d4ed8; border: 1.5px solid #bfdbfe;
+            padding: 6px 12px; border-radius: 8px; font-weight: 700; font-size: 13px;
+            cursor: pointer; white-space: nowrap; transition: 0.15s;
+        }
+        .btn-open-lesson:hover { background: #2563eb; color: #fff; border-color: #2563eb; }
+        .empty-today { color: #64748b; font-size: 14px; font-weight: 600; padding: 12px 4px; }
 
         .classes-grid {
             display: grid; grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
@@ -196,6 +229,7 @@
 
             .main-content { padding: 18px 14px; }
             .page-heading { font-size: 23px; margin-bottom: 18px; }
+            .today-box { padding: 14px; }
             .classes-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
             .class-card { padding: 14px; }
             .cc-name { font-size: 22px; }
@@ -234,6 +268,17 @@
     <h1 class="page-heading" id="mainHeading">դասարաններ</h1>
 
     <div id="classesView">
+        <!-- ՕՐՎԱ ԴԱՍԱՑՈՒՑԱԿ -->
+        <div class="today-box">
+            <div class="today-head">
+                <div class="section-label" style="margin-bottom:0;" id="todayHeading">Այսօրվա դասեր</div>
+                <input type="date" id="todayDateInp" class="today-date-inp" onchange="renderTodaySchedule()">
+            </div>
+            <div id="todayScheduleWrap" class="today-table-wrap">
+                <div class="empty-today">Բեռնվում է օրվա դասացուցակը...</div>
+            </div>
+        </div>
+
         <div class="section-label">Դասավանդվող դասարաններ</div>
         <div id="classesGrid" class="classes-grid">
             <p style="color:#64748b;">Բեռնվում են դասարանները...</p>
@@ -313,8 +358,10 @@ const me = JSON.parse(localStorage.getItem('current_user'));
 if (!me || me.role !== 'teacher') window.location.href = 'index.html';
 document.getElementById('tTitle').innerText = `Ուսուցիչ՝ ${me.name}`;
 document.getElementById('selMonth').value = new Date().toISOString().slice(0, 7);
+document.getElementById('todayDateInp').value = new Date().toISOString().slice(0, 10);
 function logout() { localStorage.removeItem('current_user'); window.location.href = 'index.html'; }
 
+const DAY_NAMES = ["Կիրակի", "Երկուշաբթի", "Երեքշաբթի", "Չորեքշաբթի", "Հինգշաբթի", "Ուրբաթ", "Շաբաթ"];
 let db = { users: [], schedules: [], grades: [], lessonTypes: [], semesterOpen: false, activeSemester: "1-ին կիսամյակ", semester1Closed: false, semesterGrades: [] };
 let pendingChanges = {}, semItemsMap = {}, myClasses = [], mySubs = [], activeLtTarget = null;
 let activeSemTarget = { cls: "", sub: "" };
@@ -326,6 +373,12 @@ function formatLastFirst(fullName) {
     const last = parts[parts.length - 1];
     const first = parts.slice(0, parts.length - 1).join(' ');
     return `${last} ${first}`;
+}
+
+function fmtDMY(dateStr) {
+    const parts = String(dateStr || '').split('-');
+    if (parts.length === 3) return `${parts[2]}/${parts[1]}/${parts[0]}`;
+    return dateStr;
 }
 
 function getSortedStudents(cls) {
@@ -400,7 +453,52 @@ async function initTeacher() {
         document.getElementById('selMonth').value = `${year}-02`;
     }
 
+    renderTodaySchedule();
     renderClassesGrid();
+}
+
+function renderTodaySchedule() {
+    const dateStr = document.getElementById('todayDateInp').value;
+    const wrap = document.getElementById('todayScheduleWrap');
+    const heading = document.getElementById('todayHeading');
+    if (!dateStr) return;
+
+    const todayStr = new Date().toISOString().slice(0, 10);
+    const dayName = DAY_NAMES[new Date(dateStr + "T00:00:00").getDay()] || "";
+    heading.innerText = (dateStr === todayStr ? "Այսօրվա դասեր" : "Օրվա դասեր") + ` — ${dayName} (${fmtDMY(dateStr)})`;
+
+    const meFresh = db.users.find(u => String(u.id) === String(me.id)) || me;
+    const dayLessons = (db.schedules || [])
+        .filter(s => s.teacher === meFresh.name && s.date === dateStr)
+        .sort((a, b) => String(a.lesson).localeCompare(String(b.lesson)));
+
+    if (!dayLessons.length) {
+        wrap.innerHTML = `<div class="empty-today">${fmtDMY(dateStr)} ամսաթվի համար գրանցված դասեր չունեք։</div>`;
+        return;
+    }
+
+    const rows = dayLessons.map(l => `
+        <tr onclick="openClassJournal('${l.className}', '${l.subject}', '${dateStr.slice(0, 7)}')">
+            <td style="white-space:nowrap;"><strong>${l.lesson}</strong></td>
+            <td><strong>${l.className}</strong></td>
+            <td>${l.subject}</td>
+            <td style="text-align:right;">
+                <button type="button" class="btn-open-lesson" onclick="event.stopPropagation(); openClassJournal('${l.className}', '${l.subject}', '${dateStr.slice(0, 7)}')">Բացել մատյանը →</button>
+            </td>
+        </tr>`).join('');
+
+    wrap.innerHTML = `
+        <table class="today-table">
+            <thead>
+                <tr>
+                    <th>Դասաժամ</th>
+                    <th>Դասարան</th>
+                    <th>Առարկա</th>
+                    <th style="text-align:right;">Մատյան</th>
+                </tr>
+            </thead>
+            <tbody>${rows}</tbody>
+        </table>`;
 }
 
 function renderClassesGrid() {
@@ -442,11 +540,13 @@ function showClassesView() {
     document.getElementById('classesView').style.display = 'block';
     document.getElementById('journalView').style.display = 'none';
     document.getElementById('mainHeading').innerText = 'դասարաններ';
+    renderTodaySchedule();
 }
 
-function openClassJournal(cls, sub) {
+function openClassJournal(cls, sub, ym = '') {
     document.getElementById('selClass').value = cls;
     if (sub) document.getElementById('selSub').value = sub;
+    if (ym) document.getElementById('selMonth').value = ym;
     document.getElementById('classesView').style.display = 'none';
     document.getElementById('journalView').style.display = 'block';
     document.getElementById('mainHeading').innerText = `${cls} դասարանի մատյան`;
