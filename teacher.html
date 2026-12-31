@@ -33,7 +33,13 @@
 
         .main-content { flex: 1; padding: 34px 42px; overflow-x: hidden; min-width: 0; }
         .school-sub { color: #dc2626; font-size: 14px; font-weight: 700; margin-bottom: 4px; }
-        .page-heading { font-size: 30px; font-weight: 800; color: #0f172a; margin-bottom: 26px; }
+        .study-year-badge {
+            display: inline-flex; align-items: center; gap: 6px;
+            background: #f1f5f9; border: 1.5px solid #cbd5e1; color: #1e3a8a;
+            padding: 6px 13px; border-radius: 10px; font-weight: 800; font-size: 13px;
+            margin-bottom: 10px;
+        }
+        .page-heading { font-size: 30px; font-weight: 800; color: #0f172a; margin-bottom: 24px; }
         .section-label {
             display: flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 700;
             color: #1e293b; margin-bottom: 16px;
@@ -120,9 +126,9 @@
         }
         .btn-back:hover { background: #e2e8f0; }
         .j-controls { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
-        .j-controls select, .j-controls input {
+        .j-controls select {
             padding: 9px 12px; border: 1px solid #cbd5e1; border-radius: 8px;
-            font-size: 16px; font-weight: 600; color: #0f172a; background: #fff; min-height: 42px;
+            font-size: 14.5px; font-weight: 600; color: #0f172a; background: #fff; min-height: 42px;
         }
 
         .journal-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; box-shadow: 0 2px 10px rgba(15,23,42,0.03); }
@@ -237,7 +243,6 @@
 
             .journal-header-bar { flex-direction: column; align-items: stretch; }
             .j-controls { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-            .j-controls input[type="month"] { grid-column: 1 / -1; }
 
             .journal-table th.col-num, .journal-table td.col-num { width: 32px; min-width: 32px; font-size: 12.5px; padding: 8px 4px; }
             .journal-table th.col-name, .journal-table td.col-name { left: 32px; min-width: 135px; max-width: 150px; font-size: 13px; padding: 8px 8px; line-height: 1.25; }
@@ -265,6 +270,7 @@
 
 <main class="main-content">
     <div class="school-sub">ք․ Երևանի Կարենց ավագ դպրոցի</div>
+    <div class="study-year-badge" id="studyYearBadge">Ուսումնական տարի՝ —</div>
     <h1 class="page-heading" id="mainHeading">դասարաններ</h1>
 
     <div id="classesView">
@@ -291,7 +297,11 @@
             <div class="j-controls">
                 <select id="selClass" onchange="renderJournal()"></select>
                 <select id="selSub" onchange="renderJournal()"></select>
-                <input type="month" id="selMonth" onchange="renderJournal()">
+                <select id="selSemester" onchange="buildJournalMonths()">
+                    <option value="1">1-ին կիսամյակ</option>
+                    <option value="2">2-րդ կիսամյակ</option>
+                </select>
+                <select id="selMonth" onchange="renderJournal()"></select>
             </div>
         </div>
 
@@ -357,15 +367,80 @@ const URL = "https://script.google.com/macros/s/AKfycbwbZiL7dHq61XWQcVSJEKsrf4Da
 const me = JSON.parse(localStorage.getItem('current_user'));
 if (!me || me.role !== 'teacher') window.location.href = 'index.html';
 document.getElementById('tTitle').innerText = `Ուսուցիչ՝ ${me.name}`;
-document.getElementById('selMonth').value = new Date().toISOString().slice(0, 7);
 document.getElementById('todayDateInp').value = new Date().toISOString().slice(0, 10);
 function logout() { localStorage.removeItem('current_user'); window.location.href = 'index.html'; }
 
 const DAY_NAMES = ["Կիրակի", "Երկուշաբթի", "Երեքշաբթի", "Չորեքշաբթի", "Հինգշաբթի", "Ուրբաթ", "Շաբաթ"];
+const HY_MONTHS = {
+    1: "Հունվար", 2: "Փետրվար", 3: "Մարտ", 4: "Ապրիլ", 5: "Մայիս",
+    9: "Սեպտեմբեր", 10: "Հոկտեմբեր", 11: "Նոյեմբեր", 12: "Դեկտեմբեր"
+};
+
+const now = new Date();
+const curMonthNow = now.getMonth() + 1;
+const studyStartYear = curMonthNow >= 9 ? now.getFullYear() : now.getFullYear() - 1;
+const studyEndYear = studyStartYear + 1;
+document.getElementById('studyYearBadge').innerText = `Ուսումնական տարի՝ ${studyStartYear}–${studyEndYear}`;
+
+const SEM_MONTHS = {
+    "1": [
+        { m: 9,  y: studyStartYear, name: "Սեպտեմբեր" },
+        { m: 10, y: studyStartYear, name: "Հոկտեմբեր" },
+        { m: 11, y: studyStartYear, name: "Նոյեմբեր" },
+        { m: 12, y: studyStartYear, name: "Դեկտեմբեր" }
+    ],
+    "2": [
+        { m: 1, y: studyEndYear, name: "Հունվար" },
+        { m: 2, y: studyEndYear, name: "Փետրվար" },
+        { m: 3, y: studyEndYear, name: "Մարտ" },
+        { m: 4, y: studyEndYear, name: "Ապրիլ" },
+        { m: 5, y: studyEndYear, name: "Մայիս" }
+    ]
+};
+
 let db = { users: [], schedules: [], grades: [], lessonTypes: [], semesterOpen: false, activeSemester: "1-ին կիսամյակ", semester1Closed: false, semesterGrades: [] };
 let pendingChanges = {}, semItemsMap = {}, myClasses = [], mySubs = [], activeLtTarget = null;
 let activeSemTarget = { cls: "", sub: "" };
 let gridMap = new Map(), maxRow = 0, maxCol = 0;
+
+function initSemesterMonthSelects() {
+    const defaultSem = db.semester1Closed ? "2" : ((curMonthNow >= 9 && curMonthNow <= 12) ? "1" : "2");
+    document.getElementById('selSemester').value = defaultSem;
+    buildJournalMonths(true);
+}
+
+function buildJournalMonths(isInitial = false) {
+    const sem = document.getElementById('selSemester').value;
+    const months = SEM_MONTHS[sem] || SEM_MONTHS["1"];
+    let selectedIdx = 0;
+    if (isInitial) {
+        const foundIdx = months.findIndex(x => x.m === curMonthNow);
+        if (foundIdx !== -1) selectedIdx = foundIdx;
+    }
+    document.getElementById('selMonth').innerHTML = months.map((x, idx) => {
+        const ym = `${x.y}-${String(x.m).padStart(2, '0')}`;
+        return `<option value="${ym}" ${idx === selectedIdx ? 'selected' : ''}>${x.name}</option>`;
+    }).join('');
+    if (!isInitial) renderJournal();
+}
+
+function setJournalYearMonth(ym) {
+    if (!ym) return;
+    const m = Number(String(ym).slice(5, 7));
+    const sem = (m >= 9 && m <= 12) ? "1" : "2";
+    document.getElementById('selSemester').value = sem;
+    const months = SEM_MONTHS[sem] || SEM_MONTHS["1"];
+    document.getElementById('selMonth').innerHTML = months.map(x => {
+        const val = `${x.y}-${String(x.m).padStart(2, '0')}`;
+        return `<option value="${val}" ${val === ym ? 'selected' : ''}>${x.name}</option>`;
+    }).join('');
+}
+
+function formatMonthLabelHY(ym) {
+    const m = Number(String(ym || '').slice(5, 7));
+    const y = String(ym || '').slice(0, 4);
+    return HY_MONTHS[m] ? `${HY_MONTHS[m]} ${y}` : ym;
+}
 
 function formatLastFirst(fullName) {
     const parts = fullName.trim().split(/\s+/);
@@ -426,6 +501,7 @@ function isDateLockedForStudent(dateStr, cls, sub, studentId) {
 }
 
 async function initTeacher() {
+    initSemesterMonthSelects();
     db = await (await fetch(URL + "?action=getAll&t=" + Date.now())).json();
     const meFresh = db.users.find(u => String(u.id) === String(me.id)) || me;
     const mySch = db.schedules.filter(s => s.teacher === meFresh.name);
@@ -447,10 +523,9 @@ async function initTeacher() {
     document.getElementById('selClass').innerHTML = myClasses.map(c => `<option value="${c}">${c}</option>`).join('');
     document.getElementById('selSub').innerHTML = mySubs.map(s => `<option value="${s}">${s}</option>`).join('');
 
-    const curMonth = document.getElementById('selMonth').value;
-    if (db.semester1Closed && isFirstSemesterMonth(curMonth)) {
-        const year = curMonth ? curMonth.slice(0, 4) : String(new Date().getFullYear());
-        document.getElementById('selMonth').value = `${year}-02`;
+    if (db.semester1Closed && isFirstSemesterMonth(document.getElementById('selMonth').value)) {
+        document.getElementById('selSemester').value = "2";
+        buildJournalMonths(true);
     }
 
     renderTodaySchedule();
@@ -546,7 +621,7 @@ function showClassesView() {
 function openClassJournal(cls, sub, ym = '') {
     document.getElementById('selClass').value = cls;
     if (sub) document.getElementById('selSub').value = sub;
-    if (ym) document.getElementById('selMonth').value = ym;
+    if (ym) setJournalYearMonth(ym);
     document.getElementById('classesView').style.display = 'none';
     document.getElementById('journalView').style.display = 'block';
     document.getElementById('mainHeading').innerText = `${cls} դասարանի մատյան`;
@@ -577,7 +652,7 @@ function renderJournal() {
         .sort((a, b) => a.date.localeCompare(b.date) || a.lesson.localeCompare(b.lesson));
 
     if (!cls || !sub || !month || lessons.length === 0) {
-        area.innerHTML = `<div class="alert-msg">Տվյալ ամսվա (${month}) համար «${sub}» առարկայից դասացուցակ կազմված չէ։</div>`;
+        area.innerHTML = `<div class="alert-msg">Տվյալ ամսվա (${formatMonthLabelHY(month)}) համար «${sub}» առարկայից դասացուցակ կազմված չէ։</div>`;
         return;
     }
     const students = getSortedStudents(cls);
@@ -676,7 +751,7 @@ function bindGridArrowNavigation() {
 
 function openLtModal(date, lesson, className, subject) {
     activeLtTarget = { date, lesson, className, subject };
-    document.getElementById('ltModalSub').innerText = `${className} • ${subject} • ${date} (${lesson})`;
+    document.getElementById('ltModalSub').innerText = `${className} • ${subject} • ${fmtDMY(date)} (${lesson})`;
     document.getElementById('ltModal').style.display = 'flex';
 }
 
@@ -818,7 +893,6 @@ function closeSemModal() { document.getElementById('semModal').style.display = '
 async function saveSingleStudentSem(studentId) {
     const item = semItemsMap[studentId];
     if (!item) return;
-    if (!confirm(`Հաստատե՞լ ${item.studentName}-ի «${item.semester}»-ի վերջնական գնահատականը (${item.finalGrade})։ Հաստատելուց հետո այն հնարավոր չի լինի փոխել կամ ջնջել։`)) return;
 
     const btn = document.getElementById(`btnSemSt_${studentId}`);
     btn.disabled = true; btn.innerText = "Պահպանվում է...";
